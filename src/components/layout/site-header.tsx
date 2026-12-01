@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { useReducedMotion } from "motion/react"
+import { useId, useState } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { ModeSwitcher } from "@/components/layout/mode-switcher"
 import { Badge } from "@/components/m3e/badge"
@@ -15,6 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/m3e/sheet"
 import type { NavItem, PortfolioContent } from "@/content/types"
+import { expressiveMotion } from "@/lib/design/motion"
 import { cn } from "@/lib/m3e/cn"
 
 function NavLinks({
@@ -28,28 +29,41 @@ function NavLinks({
   orientation: "horizontal" | "vertical"
   onNavigate?: () => void
 }) {
+  const indicatorId = useId()
   const prefersReducedMotion = useReducedMotion()
 
   return items.map((item) => {
     const active = activeSection === item.id
     return (
-      <Button
-        key={item.id}
-        variant={active ? "tonal" : "text"}
-        size="md"
-        className={cn(orientation === "vertical" && "w-full justify-start px-4")}
-        render={
-          <a
-            href={item.href}
-            onClick={onNavigate}
-            aria-current={active ? "true" : undefined}
+      <span key={item.id} className={cn("relative flex", orientation === "vertical" && "w-full")}>
+        {active && (
+          <motion.span
+            layoutId={indicatorId}
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full bg-secondary-container"
+            transition={expressiveMotion.spatial.default}
           />
-        }
-        nativeButton={false}
-        disableRipple={Boolean(prefersReducedMotion)}
-      >
-        {item.label}
-      </Button>
+        )}
+        <Button
+          variant="text"
+          size="md"
+          className={cn(
+            orientation === "vertical" && "w-full justify-start px-4",
+            active && "text-on-secondary-container"
+          )}
+          render={
+            <a
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? "true" : undefined}
+            />
+          }
+          nativeButton={false}
+          disableRipple={Boolean(prefersReducedMotion)}
+        >
+          {item.label}
+        </Button>
+      </span>
     )
   })
 }

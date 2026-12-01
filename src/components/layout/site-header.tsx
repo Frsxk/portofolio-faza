@@ -17,6 +17,43 @@ import {
 import type { NavItem, PortfolioContent } from "@/content/types"
 import { cn } from "@/lib/m3e/cn"
 
+function NavLinks({
+  items,
+  activeSection,
+  orientation,
+  onNavigate,
+}: {
+  items: readonly NavItem[]
+  activeSection?: NavItem["id"]
+  orientation: "horizontal" | "vertical"
+  onNavigate?: () => void
+}) {
+  const prefersReducedMotion = useReducedMotion()
+
+  return items.map((item) => {
+    const active = activeSection === item.id
+    return (
+      <Button
+        key={item.id}
+        variant={active ? "tonal" : "text"}
+        size="md"
+        className={cn(orientation === "vertical" && "w-full justify-start px-4")}
+        render={
+          <a
+            href={item.href}
+            onClick={onNavigate}
+            aria-current={active ? "true" : undefined}
+          />
+        }
+        nativeButton={false}
+        disableRipple={Boolean(prefersReducedMotion)}
+      >
+        {item.label}
+      </Button>
+    )
+  })
+}
+
 export function SiteHeader({
   content,
   activeSection,
@@ -29,7 +66,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-30 border-b border-outline-variant/60 bg-surface">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 min-[600px]:px-6 min-[840px]:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 min-[600px]:px-6 min-[840px]:px-8">
         <a
           href="#top"
           className="focus-ring state-layer relative inline-flex min-h-12 min-w-0 items-center gap-3 rounded-lg px-2 py-1 text-on-surface"
@@ -37,44 +74,29 @@ export function SiteHeader({
           <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-container font-mono text-label-large font-semibold text-on-primary-container">
             {content.identity.monogram}
           </span>
-          <span className="text-title-medium font-medium">
+          {/* On narrow phones the name wraps inside its own box instead of
+              pushing the controls onto a second header row. */}
+          <span className="min-w-0 text-title-medium leading-tight font-medium">
             {content.identity.displayName}
           </span>
-          {/* Edition badge only from 420px up: below that the monogram
-              and name already fill the header. */}
-          <Badge
-            variant="tertiary"
-            className="hidden min-[420px]:inline-flex"
-          >
+          <Badge variant="tertiary" className="hidden shrink-0 min-[600px]:inline-flex">
             {content.meta.editionLabel}
           </Badge>
         </a>
 
-        <div className="hidden items-center gap-1 min-[600px]:flex">
-          <nav aria-label="Primary sections" className="flex items-center gap-1">
-            {content.navigation.map((item) => (
-              <Button
-                key={item.id}
-                variant={activeSection === item.id ? "tonal" : "text"}
-                size="md"
-                render={
-                  <a
-                    href={item.href}
-                    aria-current={activeSection === item.id ? "true" : undefined}
-                  />
-                }
-                nativeButton={false}
-                disableRipple={Boolean(prefersReducedMotion)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </nav>
-        </div>
+        {/* The full nav only fits on one row from 1024px; below that it
+            lives in the menu sheet. */}
+        <nav aria-label="Primary sections" className="hidden items-center gap-1 min-[1024px]:flex">
+          <NavLinks
+            items={content.navigation}
+            activeSection={activeSection}
+            orientation="horizontal"
+          />
+        </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ModeSwitcher />
-          <div className="min-[600px]:hidden">
+          <div className="min-[1024px]:hidden">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
                 render={
@@ -82,20 +104,20 @@ export function SiteHeader({
                     variant="tonal"
                     size="md"
                     disableRipple={Boolean(prefersReducedMotion)}
-                    className="px-4"
+                    className="px-4 max-[479px]:w-14 max-[479px]:px-0"
                   />
                 }
               >
                 <Icon name="menu" size={20} />
-                <span>Menu</span>
+                <span className="max-[479px]:sr-only">Menu</span>
               </SheetTrigger>
               <SheetContent
                 side="right"
                 showCloseButton={false}
-                className="flex flex-col justify-between overflow-y-auto bg-surface-container-low p-6"
+                className="flex flex-col justify-between overflow-y-auto bg-surface-container-low p-3"
               >
                 <div>
-                  <div className="mb-4 flex justify-end">
+                  <div className="mb-2 flex justify-end">
                     <SheetClose
                       render={
                         <Button
@@ -109,40 +131,20 @@ export function SiteHeader({
                       <Icon name="close" size={20} />
                     </SheetClose>
                   </div>
-                  <SheetHeader>
+                  <SheetHeader className="px-4 pt-0 pb-0">
                     <SheetTitle>{content.identity.displayName}</SheetTitle>
-                    <SheetDescription>
-                      {content.identity.role} ({content.meta.editionLabel})
-                    </SheetDescription>
+                    <SheetDescription>{content.identity.role}</SheetDescription>
                   </SheetHeader>
-                  <nav
-                    aria-label="Mobile sections"
-                    className="mt-6 flex flex-col gap-2"
-                  >
-                    {content.navigation.map((item) => (
-                      <Button
-                        key={item.id}
-                        variant={activeSection === item.id ? "tonal" : "text"}
-                        size="md"
-                        className={cn("w-full justify-start")}
-                        render={
-                          <a
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            aria-current={
-                              activeSection === item.id ? "true" : undefined
-                            }
-                          />
-                        }
-                        nativeButton={false}
-                        disableRipple={Boolean(prefersReducedMotion)}
-                      >
-                        {item.label}
-                      </Button>
-                    ))}
+                  <nav aria-label="Mobile sections" className="mt-6 flex flex-col gap-1">
+                    <NavLinks
+                      items={content.navigation}
+                      activeSection={activeSection}
+                      orientation="vertical"
+                      onNavigate={() => setOpen(false)}
+                    />
                   </nav>
                 </div>
-                <p className="mt-8 text-body-medium text-on-surface-variant">
+                <p className="px-4 pb-3 text-body-medium text-on-surface-variant">
                   {content.meta.tagline}
                 </p>
               </SheetContent>

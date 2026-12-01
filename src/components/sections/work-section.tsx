@@ -80,6 +80,7 @@ export function WorkSection({ content, featured, supporting }: WorkSectionProps)
                 const selected = content.work.categories.find((item) => item.value === values[0])
                 if (selected) setCategory(selected.value)
               }}
+              variant="filled"
               spacing={2}
               className="max-w-full flex-wrap"
             >

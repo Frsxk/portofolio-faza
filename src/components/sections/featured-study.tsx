@@ -47,7 +47,7 @@ export function FeaturedStudy({
                 height={project.schematic.aspectHeight}
                 loading="eager"
                 decoding="async"
-                className="aspect-[16/10] w-full object-cover"
+                className="h-auto w-full"
               />
             </motion.div>
             <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/50 bg-surface-container px-4 py-2.5 text-label-medium text-on-surface-variant">

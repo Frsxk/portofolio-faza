@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { motion } from "motion/react"
 
 import heroPortraitSrc from "@/assets/hero-portrait.jpg"
@@ -17,21 +17,19 @@ export function HeroSculpture({
   telemetry: PortfolioContent["identity"]["heroTelemetry"]
   prefersReducedMotion: boolean
 }) {
-  const [mounted, setMounted] = useState(false)
   const [campus, setCampus] = useState(false)
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const settled = mounted || prefersReducedMotion
+  // Each piece enters from a small offset on first render. With reduced
+  // motion, `initial={false}` starts it at rest instead.
+  const enterFrom = (offset: typeof restingTransform) =>
+    prefersReducedMotion ? false : offset
 
   return (
     <div className="relative w-full min-w-0 max-w-96 pb-2">
       <div className="relative h-72 min-[600px]:h-80 min-[840px]:h-88">
         <motion.div
-          initial={false}
-          animate={settled ? restingTransform : { x: -8, y: 12, scale: 0.96, rotate: -4 }}
+          initial={enterFrom({ x: -8, y: 12, scale: 0.96, rotate: -4 })}
+          animate={restingTransform}
           transition={prefersReducedMotion ? { duration: 0 } : expressiveMotion.spatial.default}
           className="pointer-events-none absolute end-2 top-0"
         >
@@ -43,8 +41,8 @@ export function HeroSculpture({
         </motion.div>
 
         <motion.div
-          initial={false}
-          animate={settled ? restingTransform : { x: 0, y: 20, scale: 0.96, rotate: 3 }}
+          initial={enterFrom({ x: 0, y: 20, scale: 0.96, rotate: 3 })}
+          animate={restingTransform}
           transition={prefersReducedMotion ? { duration: 0 } : { ...expressiveMotion.spatial.slow, delay: 0.05 }}
           className="pointer-events-none absolute end-4 top-6 aspect-square w-60 max-w-[calc(100%-1rem)] min-[600px]:w-72 min-[840px]:w-80"
         >
@@ -71,8 +69,8 @@ export function HeroSculpture({
         </motion.div>
 
         <motion.div
-          initial={false}
-          animate={settled ? restingTransform : { x: 8, y: 12, scale: 0.96, rotate: -5 }}
+          initial={enterFrom({ x: 8, y: 12, scale: 0.96, rotate: -5 })}
+          animate={restingTransform}
           transition={prefersReducedMotion ? { duration: 0 } : { ...expressiveMotion.spatial.default, delay: 0.1 }}
           className="pointer-events-none absolute start-0 bottom-6"
         >
@@ -85,8 +83,8 @@ export function HeroSculpture({
       </div>
 
       <motion.div
-        initial={false}
-        animate={settled ? restingTransform : { x: 0, y: 8, scale: 1, rotate: 0 }}
+        initial={enterFrom({ x: 0, y: 8, scale: 1, rotate: 0 })}
+        animate={restingTransform}
         transition={prefersReducedMotion ? { duration: 0 } : { ...expressiveMotion.spatial.default, delay: 0.15 }}
         className="relative ms-auto -mt-8 w-[calc(100%-1rem)] max-w-72 rounded-xl border border-outline-variant/70 bg-surface-container-high p-4 shadow-elevation-1"
       >
@@ -101,15 +99,15 @@ export function HeroSculpture({
             </div>
           ))}
         </dl>
+        {/* A toggle keeps one label; aria-pressed carries which photo is on. */}
         <Toggle
           variant="tonal"
           size="md"
           pressed={campus}
-          onPressedChange={() => setCampus((current) => !current)}
-          aria-label={campus ? "Switch to professional photo" : "Switch to campus photo"}
+          onPressedChange={setCampus}
           className="mt-4 h-14 w-full min-w-0 px-3 text-label-large"
         >
-          <span>{campus ? "Switch to professional photo" : "Switch to campus photo"}</span>
+          <span>Campus photo</span>
         </Toggle>
       </motion.div>
     </div>

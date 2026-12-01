@@ -95,19 +95,21 @@ describe("portfolio hero", () => {
       />
     )
     const professional = screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")
-    const professionalSrc = professional.getAttribute("src")
-    expect(professionalSrc).toContain("hero-portrait.jpg")
+    expect(professional.getAttribute("src")).toContain("hero-portrait.jpg")
 
-    await user.click(screen.getByRole("button", { name: "Switch to campus photo" }))
+    const toggle = screen.getByRole("button", { name: "Campus photo" })
+    expect(toggle).toHaveAttribute("aria-pressed", "false")
+    await user.click(toggle)
     const campus = screen.getByAltText(
       "Portrait of Muhammad Faza Al-Banna in a yellow Universitas Indonesia jacket on campus"
     )
     expect(campus).toBeVisible()
     expect(campus.getAttribute("src")).toContain("hero-portrait-campus.jpg")
-    expect(campus.getAttribute("src")).not.toBe(professionalSrc)
+    expect(toggle).toHaveAttribute("aria-pressed", "true")
     expect(screen.queryByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole("button", { name: "Switch to professional photo" }))
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute("aria-pressed", "false")
     expect(screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).toBeVisible()
     expect(
       screen.queryByAltText(

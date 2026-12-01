@@ -5,6 +5,7 @@ import { Button } from "@/components/m3e/button"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/m3e/field"
 import { Input } from "@/components/m3e/input"
 import { BrandIcon } from "@/components/sections/brand-icons"
+import { SectionIntro } from "@/components/sections/section-intro"
 import { Shape } from "@/components/m3e/shape"
 import { toast } from "@/components/m3e/sonner"
 import { Textarea } from "@/components/m3e/textarea"
@@ -149,9 +150,12 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
     <section id="contact" aria-labelledby={`${id}-heading`} className="scroll-mt-24 py-16 min-[840px]:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 min-[600px]:px-6 min-[840px]:grid-cols-12 min-[840px]:gap-12 min-[840px]:px-8">
         <div className="min-w-0 min-[840px]:col-span-5">
-          <p className="font-mono text-label-large text-on-surface-variant">{content.sectionIndex}</p>
-          <h2 id={`${id}-heading`} className="mt-3 text-headline-large-emphasized text-on-surface">{content.heading}</h2>
-          <p className="mt-5 text-body-large text-on-surface-variant">{content.lead}</p>
+          <SectionIntro
+            headingId={`${id}-heading`}
+            index={content.sectionIndex}
+            heading={content.heading}
+            lead={content.lead}
+          />
           <div className="mt-8 rounded-xl bg-tertiary-container p-5 text-on-tertiary-container min-[600px]:p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">

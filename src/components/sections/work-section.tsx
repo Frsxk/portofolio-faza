@@ -8,6 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/m3e/toggle-group"
 import { FeaturedStudy } from "@/components/sections/featured-study"
 import { ProjectLinks } from "@/components/sections/project-links"
 import { ProjectNotesDialog } from "@/components/sections/project-notes-dialog"
+import { SectionIntro } from "@/components/sections/section-intro"
 import type { PortfolioContent, ProjectStudy, WorkFilterCategory } from "@/content/types"
 import { expressiveMotion } from "@/lib/design/motion"
 
@@ -57,25 +58,15 @@ export function WorkSection({ content, featured, supporting }: WorkSectionProps)
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="scroll-mt-28 px-4 py-16 min-[600px]:px-8 min-[840px]:py-24"
+      className="scroll-mt-24 py-16 min-[840px]:py-24"
     >
-      <div className="mx-auto max-w-7xl">
-        <header className="grid gap-5 min-[840px]:grid-cols-12 min-[840px]:gap-8">
-          <p className="font-mono text-label-large text-primary min-[840px]:col-span-3 min-[840px]:pt-2">
-            {content.work.sectionIndex}
-          </p>
-          <div className="min-w-0 min-[840px]:col-span-9">
-            <h2
-              id="work-heading"
-              className="max-w-3xl text-headline-large text-on-surface min-[840px]:text-display-small-emphasized"
-            >
-              {content.work.heading}
-            </h2>
-            <p className="mt-5 max-w-2xl text-body-large text-on-surface-variant">
-              {content.work.lead}
-            </p>
-          </div>
-        </header>
+      <div className="mx-auto max-w-7xl px-4 min-[600px]:px-6 min-[840px]:px-8">
+        <SectionIntro
+          headingId="work-heading"
+          index={content.work.sectionIndex}
+          heading={content.work.heading}
+          lead={content.work.lead}
+        />
 
         <div className="my-8 space-y-5 rounded-2xl bg-surface-container-low p-4 min-[600px]:p-6 min-[840px]:my-12">
           <div>

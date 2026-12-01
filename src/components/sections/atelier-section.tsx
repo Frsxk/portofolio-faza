@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/m3e/accordion"
+import { SectionIntro } from "@/components/sections/section-intro"
 import type { PortfolioContent } from "@/content/types"
 
 export function AtelierSection({ content }: { content: PortfolioContent }) {
@@ -13,21 +14,15 @@ export function AtelierSection({ content }: { content: PortfolioContent }) {
     <section
       id="atelier"
       aria-labelledby="atelier-heading"
-      className="scroll-mt-28 py-12 min-[600px]:py-16 min-[840px]:py-24"
+      className="scroll-mt-24 py-16 min-[840px]:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 min-[600px]:px-6 min-[840px]:px-8">
-        <header className="max-w-[65ch]">
-          <p className="font-mono text-label-large text-on-surface-variant">
-            {atelier.sectionIndex}
-          </p>
-          <h2
-            id="atelier-heading"
-            className="mt-3 text-headline-medium text-on-surface min-[600px]:text-headline-large"
-          >
-            {atelier.heading}
-          </h2>
-          <p className="mt-4 text-body-large text-on-surface-variant">{atelier.lead}</p>
-        </header>
+        <SectionIntro
+          headingId="atelier-heading"
+          index={atelier.sectionIndex}
+          heading={atelier.heading}
+          lead={atelier.lead}
+        />
 
         <div className="mt-10 grid grid-cols-1 gap-10 min-[600px]:gap-12 min-[840px]:grid-cols-2 min-[840px]:gap-16">
           <div className="min-w-0">

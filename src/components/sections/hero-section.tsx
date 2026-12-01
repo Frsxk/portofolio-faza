@@ -22,7 +22,7 @@ export function HeroSection({
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 min-[600px]:px-6 min-[840px]:grid-cols-12 min-[840px]:gap-12 min-[840px]:px-8">
         <div className="flex min-w-0 flex-col items-start min-[840px]:col-span-7">
-          <p className="font-mono text-label-large text-on-surface-variant">{identity.indexLine}</p>
+          <p className="font-mono text-label-large text-primary">{identity.indexLine}</p>
           <h1
             id="hero-heading"
             className="mt-3 max-w-[18ch] text-display-small-emphasized text-on-surface min-[600px]:text-display-medium-emphasized"

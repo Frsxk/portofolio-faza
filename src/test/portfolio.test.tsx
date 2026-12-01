@@ -9,6 +9,7 @@ import { ContactSection } from "@/components/sections/contact-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { WorkSection } from "@/components/sections/work-section"
 import { getFeaturedStudy, getSupportingStudies, portfolioContent } from "@/content/portfolio"
+import workSectionSource from "@/components/sections/work-section.tsx?raw"
 
 const featured = getFeaturedStudy()
 const supporting = getSupportingStudies()
@@ -168,6 +169,36 @@ describe("portfolio work browser", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
     await waitFor(() => expect(opener).toHaveFocus())
+  })
+
+  it("shows a linked code excerpt, or says the project is closed source", async () => {
+    const user = userEvent.setup()
+    renderWork()
+
+    const open = async (title: string) => {
+      const article = screen.getByRole("article", { name: title })
+      await user.click(within(article).getByRole("button", { name: /architecture notes/i }))
+      return screen.findByRole("dialog", { name: title })
+    }
+
+    let dialog = await open("Knight of the Night")
+    expect(within(dialog).getByRole("link", { name: "View source on GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/Frsxk/knight-of-the-night/blob/main/src/main.js"
+    )
+    await user.keyboard("{Escape}")
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
+
+    dialog = await open("Smol Maiden")
+    expect(within(dialog).getByText(/closed source, so there is no code excerpt/)).toBeVisible()
+    expect(within(dialog).queryByRole("link", { name: "View source on GitHub" })).not.toBeInTheDocument()
+  })
+
+  it("quotes this site's own snippet verbatim from its source file", () => {
+    const portfolio = portfolioContent.projects.find((project) => project.id === "project-05")
+    const snippet = portfolio?.architectureNotes.snippet
+    expect(snippet?.sourceUrl).toMatch(/\/src\/components\/sections\/work-section\.tsx$/)
+    expect(workSectionSource).toContain(snippet?.code)
   })
 })
 

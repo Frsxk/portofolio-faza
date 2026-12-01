@@ -20,17 +20,21 @@ export interface ProjectTradeoff {
   rationale: string
 }
 
+/** A verbatim excerpt from the project's public source code. */
 export interface ProjectCodeSample {
   filename: string
   language: string
   code: string
+  /** Link to the file the excerpt was copied from. */
+  sourceUrl: string
 }
 
 export interface ProjectArchitectureNotes {
   overview: string
   constraints: readonly string[]
   tradeoffs: readonly ProjectTradeoff[]
-  snippet: ProjectCodeSample
+  /** Omitted when the source is closed, so no excerpt can be shown. */
+  snippet?: ProjectCodeSample
 }
 
 export interface ProjectSchematic {
@@ -60,7 +64,6 @@ export interface ProjectStudy {
   summary: string
   problem: string
   architecture: string
-  verificationNote: string
   inquirySubject: string
   links?: ProjectLinks
   schematic: ProjectSchematic

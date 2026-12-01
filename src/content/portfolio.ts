@@ -1,11 +1,8 @@
-// Real portfolio content for Muhammad Faza Al-Banna.
-// Sources: the old portfolio in Frsxk/portofolio-faza (app/utils/projectData.ts,
-// app/utils/constants.ts, app/routes/home.tsx, about.tsx, contact.tsx).
-// Anything the old site did not state is marked in the verification notes as
-// proposed, not as a measured result. Architecture notes and code excerpts are
-// short reconstructions from the stated stack and description, not verbatim
-// source excerpts. Replace them with real excerpts when the project repos
-// are reviewed.
+// Portfolio content for Muhammad Faza Al-Banna.
+// Project facts come from the old portfolio and from each project's public
+// repository. Code snippets are verbatim excerpts from those repositories,
+// and each one links to its source file. Smol Maiden is closed source, so it
+// has no snippet.
 import project05ScreenshotSrc from "@/assets/project-05-screenshot.jpg"
 import type { PortfolioContent, ProjectStudy } from "./types"
 
@@ -25,9 +22,7 @@ const studies = [
     problem:
       "Anime and manga updates arrive in many places. A reader needs one page where new updates are easy to find and each post is easy to read.",
     architecture:
-      "Plain HTML pages with CSS for layout and JavaScript for interaction. Posts are the core content, and the site links between updates instead of hiding them behind an app shell.",
-    verificationNote:
-      "Proposed verification: open the live site, check that updates load, posts read cleanly on mobile and desktop, and every link reaches its destination. No traffic or performance result is claimed here.",
+      "Plain HTML pages styled with CSS. The home page opens with an auto-advancing slider, Anime and Manga pages each list their posts, and every post is its own page. JavaScript drives the slider and the scroll animations.",
     inquirySubject: "Discuss NimeNime Hub",
     links: {
       github: "https://github.com/Frsxk/weeb-site",
@@ -43,21 +38,39 @@ const studies = [
     },
     architectureNotes: {
       overview:
-        "The site treats a post as the unit of content. The feed lists updates, a post holds the update itself, and navigation stays visible so a reader can return to the feed.",
+        "The site is a set of static pages. The home page features stories in a slider, the Anime and Manga category pages list their posts, and each post is a separate HTML page linked from its category.",
       constraints: [
         "Plain HTML, CSS, and JavaScript only, with no framework or build step.",
         "New updates need a new post; there is no admin panel or database.",
-        "The layout must stay readable on a phone, where most readers arrive.",
+        "The layout has to read well on a phone as well as a desktop.",
       ],
       tradeoffs: [
         { decision: "Use plain HTML, CSS, and JavaScript", rationale: "The site stays simple to host, but every page is written by hand." },
         { decision: "Keep posts as static pages", rationale: "Pages load fast with no server work, but updates need file edits." },
-        { decision: "One feed for anime and manga", rationale: "Readers see everything in one place, but the feed mixes two kinds of updates." },
+        { decision: "Give anime and manga their own pages", rationale: "Readers go straight to the topic they follow, but each new post has to be linked from the right category page by hand." },
       ],
       snippet: {
-        filename: "post.html",
-        language: "HTML",
-        code: `<article class="post">\n  <h2>New update</h2>\n  <p>Anime and manga news, in one place.</p>\n  <a href="/posts/update.html">Read the update</a>\n</article>`,
+        filename: "main.js",
+        language: "JavaScript",
+        code: `var manualNav = function(manual) {
+    slides.forEach(function(slide) {
+        slide.classList.remove(\`active\`);
+
+        buttons.forEach((btn) => {
+            btn.classList.remove(\`active\`);
+        });
+    });
+
+    slides[manual].classList.add(\`active\`);
+    buttons[manual].classList.add(\`active\`);
+}
+buttons.forEach(function(btn, i) {
+    btn.addEventListener(\`click\`, function() {
+        manualNav(i);
+        currentSlide = i;
+    })
+});`,
+        sourceUrl: "https://github.com/Frsxk/weeb-site/blob/main/main.js",
       },
     },
   },
@@ -70,15 +83,13 @@ const studies = [
     category: "interface",
     editionTag: "Timedoor Academy Final Project",
     role: "Game development",
-    stack: ["Phaser3", "Node.js"],
+    stack: ["Phaser 3", "Node.js"],
     summary:
       "A web game with an adventure RPG theme, made with the Phaser 3 framework. It was the final project of the Timedoor Academy Game Development Program.",
     problem:
       "A browser game must start fast, teach its controls without a manual, and keep the player moving through the adventure.",
     architecture:
-      "Phaser 3 runs the game loop in the browser: scenes hold the world, input moves the knight, and the game state decides what happens next. Node.js supports the project tooling around it.",
-    verificationNote:
-      "Proposed verification: play the live demo from start to first goal, check movement and combat input on keyboard, and confirm the game loads on a fresh browser profile. No playtest result is claimed here.",
+      "Phaser 3 runs the game loop in the browser with arcade physics. One scene holds the start screen, the knight, and the enemies; a second scene shows the game-over screen. Parcel, run on Node.js, bundles the game for the web.",
     inquirySubject: "Discuss Knight of the Night",
     links: {
       github: "https://github.com/Frsxk/knight-of-the-night",
@@ -94,11 +105,11 @@ const studies = [
     },
     architectureNotes: {
       overview:
-        "The game is a loop: read input, update the world, render the frame. Scenes separate the parts of the game so one scene does not own the whole flow.",
+        "GameScene loads the sprite sheets, waits for START, then spawns a new enemy every three to five seconds while the knight moves with the arrow keys or WASD. When the knight's health bar runs out, GameOverScene shows the kill count and a button to play again.",
       constraints: [
         "The game runs in the browser, so it must work with keyboard input and a normal network connection.",
         "Phaser 3 owns the loop, so game code follows its scene structure.",
-        "Assets must stay small enough to load before the player loses patience.",
+        "Art comes from sprite sheets and tilemaps that load once, before the scene starts.",
       ],
       tradeoffs: [
         { decision: "Use Phaser 3", rationale: "The framework handles the loop and rendering, but the game must fit its scene model." },
@@ -106,9 +117,30 @@ const studies = [
         { decision: "One adventure theme", rationale: "A single theme keeps art and story coherent, but it limits the range of levels." },
       ],
       snippet: {
-        filename: "game-scene.ts",
-        language: "TypeScript",
-        code: `class GameScene extends Phaser.Scene {\n  create() {\n    this.player = this.physics.add.sprite(100, 100, "knight")\n  }\n\n  update() {\n    // Read input, move the knight, then check the world.\n  }\n}`,
+        filename: "src/main.js",
+        language: "JavaScript",
+        code: `import Phaser from "phaser";
+
+import GameScene from "./scenes/GameScene";
+import GameOverSCene from "./scenes/GameOverScene";
+
+
+const config = {
+  type: Phaser.AUTO,
+  width: 720,
+  height: 680,
+  physics: {
+    default: "arcade",
+  },
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
+  scene: [GameScene, GameOverSCene],
+};
+
+export default new Phaser.Game(config);`,
+        sourceUrl: "https://github.com/Frsxk/knight-of-the-night/blob/main/src/main.js",
       },
     },
   },
@@ -128,8 +160,6 @@ const studies = [
       "A busy Discord server drifts out of order. Channels pile up, and moderators spend their time on chores instead of the community.",
     architecture:
       "A Node.js process runs a Discord.js v13 client. It listens for commands and events, then acts on channels: creating, sorting, and tidying them so the server stays readable.",
-    verificationNote:
-      "Proposed verification: invite the bot to a test server, run its channel commands, and confirm channels change as expected and the bot stays online. No uptime or usage result is claimed here.",
     inquirySubject: "Discuss Smol Maiden",
     schematic: {
       src: "https://i.ibb.co.com/5WBcfZHP/image-2025-08-12-171515683.png",
@@ -152,11 +182,6 @@ const studies = [
         { decision: "Keep the project closed source", rationale: "The code stays private, but others cannot read it or run their own copy." },
         { decision: "Organize channels by command", rationale: "Commands give moderators control, but the bot does nothing until someone asks." },
       ],
-      snippet: {
-        filename: "bot.ts",
-        language: "TypeScript",
-        code: `client.on("messageCreate", (message) => {\n  if (message.author.bot) return\n  if (message.content === "!organize") {\n    // Sort the server channels into their groups.\n  }\n})`,
-      },
     },
   },
   {
@@ -166,7 +191,7 @@ const studies = [
     subtitle: "Automation for the Epic RPG Discord bot",
     featured: false,
     category: "tooling",
-    editionTag: "Independent Project",
+    editionTag: "Commissioned Project",
     role: "Discord automation",
     stack: ["Discord.js", "Node.js"],
     summary:
@@ -174,9 +199,7 @@ const studies = [
     problem:
       "Epic RPG asks for the same actions again and again. Doing them by hand takes time that could go to the game itself.",
     architecture:
-      "A Node.js process runs Discord.js and performs the repeated Epic RPG actions on a schedule the user configures, instead of asking the user to repeat them by hand.",
-    verificationNote:
-      "Proposed verification: run the tool against a test account, confirm the configured actions happen on schedule, and confirm it stops cleanly. No usage result is claimed here.",
+      "A Node.js process logs in through discord.js-selfbot-v13 and sends each configured Epic RPG command on its own timer, set from the command's cooldown. A message listener reads the bot's replies to answer training questions.",
     inquirySubject: "Discuss Epic Selfbot",
     links: {
       github: "https://github.com/Frsxk/Epic-selfbot",
@@ -191,7 +214,7 @@ const studies = [
     },
     architectureNotes: {
       overview:
-        "The tool is a scheduler around repeated actions. Configuration names the actions, the schedule decides when they run, and a log records what happened.",
+        "config.js names the commands and their cooldowns. On login, every enabled command gets a timer. A listener reads Epic RPG's replies, answers training questions, and stops the process when the bot asks for a captcha.",
       constraints: [
         "Actions are limited to what Epic RPG accepts in Discord.",
         "The schedule must be easy to configure, or the tool saves no time.",
@@ -200,12 +223,39 @@ const studies = [
       tradeoffs: [
         { decision: "Automate repeated actions", rationale: "The user saves time, but the tool must keep working when Epic RPG changes." },
         { decision: "Keep configuration in one place", rationale: "Setup stays simple, but every change goes through that one file." },
-        { decision: "Log each action", rationale: "A log makes faults visible, but it grows with every run." },
+        { decision: "Stop on a captcha", rationale: "The tool never tries to pass Epic RPG's guard check, so a person has to solve it and restart the tool." },
       ],
       snippet: {
-        filename: "schedule.ts",
-        language: "TypeScript",
-        code: `// Run one configured Epic RPG action on a schedule.\nfunction runScheduledAction(action: string) {\n  console.log("Running action:", action)\n}`,
+        filename: "config.js",
+        language: "JavaScript",
+        code: `require('dotenv').config();
+
+// Cooldown tolerance (0.05+ is safe, set it higher to lower epic guard encounter)
+const tolerance = 0.05;
+
+module.exports = {
+    bot: '555955826880413696', // EPIC RPG bot id, do NOT change
+    channel: '', //type in your channel id
+    token: \`\${process.env.TOKEN}\`,
+
+    // Customize your commands here (leave blank to turn off)
+    huntCmd: 'rpg hunt',
+    workCmd: 'rpg chop',
+    farmCmd: 'rpg farm',
+    trainingCmd: 'rpg training',
+    adventureCmd: 'rpg adventure',
+    invCheck: 'rpg inv',
+
+    // Customize your cooldowns and reductions here (in minutes)
+    huntCd: 1 + tolerance,
+    workCd: 5 + tolerance,
+    farmCd: 10 + tolerance,
+    checkCd: 14 + tolerance,
+    trainingCd: 15 + 0.1, // giving time to response
+    adventureCd: 60 + tolerance,
+    cdReduction: 1, // in decimal
+}`,
+        sourceUrl: "https://github.com/Frsxk/Epic-selfbot/blob/main/config.js",
       },
     },
   },
@@ -225,8 +275,6 @@ const studies = [
       "A portfolio must answer three questions fast: who I am, what I have built, and how to reach me. The old site spread those answers across four pages.",
     architecture:
       "One page, four sections: hero, selected work, atelier, and contact. Content lives in one typed file, the design uses Material 3 Expressive components and Tidal Ink color roles, and the contact form posts to FormSubmit.",
-    verificationNote:
-      "Proposed verification: build the site, open it on mobile and desktop in light and dark modes, check every project and social link, and submit the contact form once. No traffic result is claimed here.",
     inquirySubject: "Discuss this portfolio",
     links: {
       github: "https://github.com/Frsxk/portofolio-faza",
@@ -244,9 +292,9 @@ const studies = [
       overview:
         "The page is one column of sections with anchors. The content file is the single source for identity, projects, and contact details, so an edit in one place updates the whole page.",
       constraints: [
-        "One page only. No new routes or pages are added.",
-        "Content must come from the old portfolio or from the user; nothing is invented.",
-        "The contact form must send a real message, not open a mail draft.",
+        "One page with anchored sections instead of separate routes.",
+        "Every project, link, and photo is real. Nothing on the page is placeholder content.",
+        "The contact form sends the message itself instead of opening a mail app.",
       ],
       tradeoffs: [
         { decision: "Use one page with anchors", rationale: "Navigation stays simple, but the page grows long as projects are added." },
@@ -254,9 +302,16 @@ const studies = [
         { decision: "Use FormSubmit for contact", rationale: "The form needs no server, but it depends on an outside service." },
       ],
       snippet: {
-        filename: "portfolio.ts",
+        filename: "src/components/sections/work-section.tsx",
         language: "TypeScript",
-        code: `export const portfolioContent: PortfolioContent = {\n  meta: { isSample: false, editionLabel: "Portfolio" },\n  identity: { displayName: "Muhammad Faza Al-Banna" },\n  projects: studies,\n}`,
+        code: `  function matchesFilters(project: ProjectStudy) {
+    return (
+      (category === "all" || project.category === category) &&
+      stacks.every((stack) => project.stack.includes(stack))
+    )
+  }`,
+        sourceUrl:
+          "https://github.com/Frsxk/portofolio-faza/blob/main/src/components/sections/work-section.tsx",
       },
     },
   },
@@ -307,7 +362,7 @@ export const portfolioContent: PortfolioContent = {
       { value: "interface", label: "Interface" },
       { value: "tooling", label: "Tooling" },
     ],
-    filterStacks: ["HTML", "CSS", "JavaScript", "Phaser3", "Discord.js", "Node.js", "React", "TypeScript", "Tailwind CSS"],
+    filterStacks: ["HTML", "CSS", "JavaScript", "Phaser 3", "Discord.js", "Node.js", "React", "TypeScript", "Tailwind CSS"],
   },
   projects: studies,
   atelier: {
@@ -323,7 +378,7 @@ export const portfolioContent: PortfolioContent = {
       {
         id: "real-use",
         title: "Build for real use.",
-        body: "Each project has a live demo or a bot people can join, not just a screenshot. If it cannot be opened or tried, it does not belong here.",
+        body: "Each project can be tried or read: a live demo, public code, or a bot people can join. A screenshot alone does not make the list.",
       },
       {
         id: "keep-learning",
@@ -360,7 +415,7 @@ export const portfolioContent: PortfolioContent = {
         title: "Game development",
         summary: "Web games with Phaser 3, from adventure RPG mechanics to a playable demo.",
         deliverables: ["Adventure RPG gameplay", "Playable web demo"],
-        tools: ["Phaser3", "Node.js"],
+        tools: ["Phaser 3", "Node.js"],
       },
       {
         id: "cloud-ai",

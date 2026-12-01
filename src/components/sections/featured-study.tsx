@@ -87,14 +87,6 @@ export function FeaturedStudy({
                   {project.architecture}
                 </dd>
               </div>
-              <div>
-                <dt className="font-mono text-label-medium text-on-surface-variant">
-                  Verification
-                </dt>
-                <dd className="text-body-medium text-on-surface">
-                  {project.verificationNote}
-                </dd>
-              </div>
             </dl>
           </div>
 

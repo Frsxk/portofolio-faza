@@ -80,18 +80,34 @@ export function ProjectNotesDialog({
               ))}
             </section>
 
-            <div className="min-w-0 rounded-md border border-outline-variant/60 bg-surface-container-highest p-4">
-              <div className="break-words font-mono text-label-medium text-on-surface-variant">
-                {project.architectureNotes.snippet.filename}
-              </div>
-              <pre
-                tabIndex={0}
-                aria-label={`${project.architectureNotes.snippet.filename} code excerpt`}
-                className="focus-ring mt-2 overflow-x-auto font-mono text-body-medium leading-relaxed text-on-surface"
-              >
-                <code>{project.architectureNotes.snippet.code}</code>
-              </pre>
-            </div>
+            {project.architectureNotes.snippet ? (
+              <figure className="min-w-0 rounded-md border border-outline-variant/60 bg-surface-container-highest p-4">
+                <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <span className="break-words font-mono text-label-medium text-on-surface-variant">
+                    {project.architectureNotes.snippet.filename}
+                  </span>
+                  <a
+                    href={project.architectureNotes.snippet.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring rounded-xs text-label-medium text-primary underline underline-offset-4"
+                  >
+                    View source on GitHub
+                  </a>
+                </figcaption>
+                <pre
+                  tabIndex={0}
+                  aria-label={`${project.architectureNotes.snippet.filename} code excerpt`}
+                  className="focus-ring mt-2 overflow-x-auto font-mono text-body-medium leading-relaxed text-on-surface"
+                >
+                  <code>{project.architectureNotes.snippet.code}</code>
+                </pre>
+              </figure>
+            ) : (
+              <p className="rounded-md border border-outline-variant/60 bg-surface-container-highest p-4 text-body-medium text-on-surface-variant">
+                This project is closed source, so there is no code excerpt.
+              </p>
+            )}
           </DialogBody>
 
           <DialogFooter className="gap-2">

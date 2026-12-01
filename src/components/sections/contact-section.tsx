@@ -5,6 +5,7 @@ import { Button } from "@/components/m3e/button"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/m3e/field"
 import { Input } from "@/components/m3e/input"
 import { BrandIcon } from "@/components/sections/brand-icons"
+import { Reveal } from "@/components/sections/reveal"
 import { SectionIntro } from "@/components/sections/section-intro"
 import { Shape } from "@/components/m3e/shape"
 import { toast } from "@/components/m3e/sonner"
@@ -156,7 +157,7 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
             heading={content.heading}
             lead={content.lead}
           />
-          <div className="mt-8 rounded-xl bg-tertiary-container p-5 text-on-tertiary-container min-[600px]:p-6">
+          <Reveal className="mt-8 rounded-xl bg-tertiary-container p-5 text-on-tertiary-container min-[600px]:p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="text-label-large">Email address</p>
@@ -172,7 +173,7 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
               {copyState === "copying" ? "Copying address…" : copyState === "success" ? "Copy address again" : "Copy email address"}
             </Button>
             <p aria-live="polite" aria-atomic="true" className="mt-3 min-h-6 text-body-medium">{copyStatus}</p>
-          </div>
+          </Reveal>
           <p className="mt-5 text-body-medium text-on-surface-variant">{content.workingNotes}</p>
           <div className="mt-8">
             <h3 className="text-title-medium text-on-surface">Elsewhere</h3>
@@ -196,42 +197,44 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
           </div>
         </div>
 
-        <form noValidate onSubmit={submitForm} aria-label="Send a message" aria-describedby={`${id}-notice`} className="min-w-0 rounded-xl bg-surface-container-low p-5 min-[600px]:p-8 min-[840px]:col-span-7">
-          <p id={`${id}-notice`} className="mb-7 text-body-medium text-on-surface-variant">{content.draftNotice}</p>
-          <input type="hidden" name="_subject" value={draft.subject} />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <div className="grid gap-6 min-[600px]:grid-cols-2">
-            <Field data-invalid={Boolean(errors.name)}>
-              <FieldLabel htmlFor={`${id}-name`}>Name (required)</FieldLabel>
-              <Input id={`${id}-name`} name="name" autoComplete="name" required value={draft.name} onChange={(event) => updateDraft("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? `${id}-name-error` : undefined} />
-              <FieldError id={`${id}-name-error`}>{errors.name}</FieldError>
-            </Field>
-            <Field data-invalid={Boolean(errors.email)}>
-              <FieldLabel htmlFor={`${id}-email`}>Reply email (required)</FieldLabel>
-              <Input id={`${id}-email`} name="email" type="email" autoComplete="email" required value={draft.email} onChange={(event) => updateDraft("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? `${id}-email-error` : undefined} />
-              <FieldError id={`${id}-email-error`}>{errors.email}</FieldError>
-            </Field>
-            <Field data-invalid={Boolean(errors.subject)} className="min-[600px]:col-span-2">
-              <FieldLabel htmlFor={`${id}-subject`}>Subject (required)</FieldLabel>
-              <Input id={`${id}-subject`} name="subject" list={`${id}-subjects`} required value={draft.subject} onChange={(event) => updateDraft("subject", event.target.value)} aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? `${id}-subject-error` : undefined} />
-              <datalist id={`${id}-subjects`}>
-                {content.subjectPresets.map((subject) => <option key={subject} value={subject} />)}
-              </datalist>
-              <FieldError id={`${id}-subject-error`}>{errors.subject}</FieldError>
-            </Field>
-            <Field data-invalid={Boolean(errors.message)} className="min-[600px]:col-span-2">
-              <FieldLabel htmlFor={`${id}-message`}>Message (required)</FieldLabel>
-              <Textarea id={`${id}-message`} name="message" required minLength={20} rows={6} className="min-h-40 resize-y" value={draft.message} onChange={(event) => updateDraft("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={`${id}-message-help${errors.message ? ` ${id}-message-error` : ""}`} />
-              <FieldDescription id={`${id}-message-help`}>At least 20 characters.</FieldDescription>
-              <FieldError id={`${id}-message-error`}>{errors.message}</FieldError>
-            </Field>
-          </div>
-          <Button type="submit" variant="filled" size="md" className="mt-7" disabled={submitState === "sending"} disableRipple={reducedMotion}>
-            {submitState === "sending" ? "Sending…" : "Send message"}
-          </Button>
-          <p aria-live="polite" aria-atomic="true" className="mt-4 min-h-6 text-body-medium text-on-surface-variant">{submitStatus}</p>
-        </form>
+        <Reveal delay={0.08} className="min-w-0 min-[840px]:col-span-7">
+          <form noValidate onSubmit={submitForm} aria-label="Send a message" aria-describedby={`${id}-notice`} className="rounded-xl bg-surface-container-low p-5 min-[600px]:p-8">
+            <p id={`${id}-notice`} className="mb-7 text-body-medium text-on-surface-variant">{content.draftNotice}</p>
+            <input type="hidden" name="_subject" value={draft.subject} />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <div className="grid gap-6 min-[600px]:grid-cols-2">
+              <Field data-invalid={Boolean(errors.name)}>
+                <FieldLabel htmlFor={`${id}-name`}>Name (required)</FieldLabel>
+                <Input id={`${id}-name`} name="name" autoComplete="name" required value={draft.name} onChange={(event) => updateDraft("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? `${id}-name-error` : undefined} />
+                <FieldError id={`${id}-name-error`}>{errors.name}</FieldError>
+              </Field>
+              <Field data-invalid={Boolean(errors.email)}>
+                <FieldLabel htmlFor={`${id}-email`}>Reply email (required)</FieldLabel>
+                <Input id={`${id}-email`} name="email" type="email" autoComplete="email" required value={draft.email} onChange={(event) => updateDraft("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? `${id}-email-error` : undefined} />
+                <FieldError id={`${id}-email-error`}>{errors.email}</FieldError>
+              </Field>
+              <Field data-invalid={Boolean(errors.subject)} className="min-[600px]:col-span-2">
+                <FieldLabel htmlFor={`${id}-subject`}>Subject (required)</FieldLabel>
+                <Input id={`${id}-subject`} name="subject" list={`${id}-subjects`} required value={draft.subject} onChange={(event) => updateDraft("subject", event.target.value)} aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? `${id}-subject-error` : undefined} />
+                <datalist id={`${id}-subjects`}>
+                  {content.subjectPresets.map((subject) => <option key={subject} value={subject} />)}
+                </datalist>
+                <FieldError id={`${id}-subject-error`}>{errors.subject}</FieldError>
+              </Field>
+              <Field data-invalid={Boolean(errors.message)} className="min-[600px]:col-span-2">
+                <FieldLabel htmlFor={`${id}-message`}>Message (required)</FieldLabel>
+                <Textarea id={`${id}-message`} name="message" required minLength={20} rows={6} className="min-h-40 resize-y" value={draft.message} onChange={(event) => updateDraft("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={`${id}-message-help${errors.message ? ` ${id}-message-error` : ""}`} />
+                <FieldDescription id={`${id}-message-help`}>At least 20 characters.</FieldDescription>
+                <FieldError id={`${id}-message-error`}>{errors.message}</FieldError>
+              </Field>
+            </div>
+            <Button type="submit" variant="filled" size="md" className="mt-7" disabled={submitState === "sending"} disableRipple={reducedMotion}>
+              {submitState === "sending" ? "Sending…" : "Send message"}
+            </Button>
+            <p aria-live="polite" aria-atomic="true" className="mt-4 min-h-6 text-body-medium text-on-surface-variant">{submitStatus}</p>
+          </form>
+        </Reveal>
       </div>
     </section>
   )

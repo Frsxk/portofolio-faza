@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/sections/reveal"
 import { cn } from "@/lib/m3e/cn"
 
 export function SectionIntro({
@@ -14,7 +15,7 @@ export function SectionIntro({
   className?: string
 }) {
   return (
-    <header className={cn("max-w-3xl", className)}>
+    <Reveal render="header" className={cn("max-w-3xl", className)}>
       <p className="font-mono text-label-large text-primary">{index}</p>
       <h2
         id={headingId}
@@ -23,6 +24,6 @@ export function SectionIntro({
         {heading}
       </h2>
       <p className="mt-5 max-w-2xl text-body-large text-on-surface-variant">{lead}</p>
-    </header>
+    </Reveal>
   )
 }

@@ -24,8 +24,9 @@ function renderWork() {
   )
 }
 
-function expectVisibleStudies(titles: readonly string[]) {
-  expect(screen.queryAllByRole("article")).toHaveLength(titles.length)
+// Filtered-out projects play an exit animation before they unmount.
+async function expectVisibleStudies(titles: readonly string[]) {
+  await waitFor(() => expect(screen.queryAllByRole("article")).toHaveLength(titles.length))
   for (const title of titles) {
     expect(screen.getByRole("article", { name: title })).toBeVisible()
   }
@@ -103,19 +104,26 @@ describe("portfolio hero", () => {
     const campus = screen.getByAltText(
       "Portrait of Muhammad Faza Al-Banna in a yellow Universitas Indonesia jacket on campus"
     )
-    expect(campus).toBeVisible()
+    await waitFor(() => expect(campus).toBeVisible())
     expect(campus.getAttribute("src")).toContain("hero-portrait-campus.jpg")
     expect(toggle).toHaveAttribute("aria-pressed", "true")
-    expect(screen.queryByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).not.toBeInTheDocument()
+    // The outgoing photo stays mounted until its crossfade finishes.
+    await waitFor(() =>
+      expect(screen.queryByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).not.toBeInTheDocument()
+    )
 
     await user.click(toggle)
     expect(toggle).toHaveAttribute("aria-pressed", "false")
-    expect(screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).toBeVisible()
-    expect(
-      screen.queryByAltText(
-        "Portrait of Muhammad Faza Al-Banna in a yellow Universitas Indonesia jacket on campus"
-      )
-    ).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).toBeVisible()
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByAltText(
+          "Portrait of Muhammad Faza Al-Banna in a yellow Universitas Indonesia jacket on campus"
+        )
+      ).not.toBeInTheDocument()
+    )
   })
 })
 
@@ -124,31 +132,31 @@ describe("portfolio work browser", () => {
     const user = userEvent.setup()
     renderWork()
     const allTitles = portfolioContent.projects.map((project) => project.title)
-    expectVisibleStudies(allTitles)
+    await expectVisibleStudies(allTitles)
 
     await user.click(screen.getByRole("button", { name: "Interface" }))
-    expectVisibleStudies(["NimeNime Hub", "Knight of the Night", "Portfolio (This Website)"])
+    await expectVisibleStudies(["NimeNime Hub", "Knight of the Night", "Portfolio (This Website)"])
 
     const stacks = within(screen.getByRole("group", { name: "Stack" }))
     await user.click(stacks.getByRole("button", { name: "TypeScript" }))
-    expectVisibleStudies(["Portfolio (This Website)"])
+    await expectVisibleStudies(["Portfolio (This Website)"])
 
     await user.click(stacks.getByRole("button", { name: "Node.js" }))
-    expectVisibleStudies([])
+    await expectVisibleStudies([])
     const showAll = screen.getByRole("button", { name: "Show all projects" })
     expect(showAll).toBeVisible()
     await user.click(showAll)
 
-    expectVisibleStudies(allTitles)
+    await expectVisibleStudies(allTitles)
     expect(screen.getByRole("button", { name: "All Projects" })).toHaveAttribute("aria-pressed", "true")
     expect(stacks.getByRole("button", { name: "TypeScript" })).toHaveAttribute("aria-pressed", "false")
     expect(stacks.getByRole("button", { name: "Node.js" })).toHaveAttribute("aria-pressed", "false")
     expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument()
 
     await user.click(stacks.getByRole("button", { name: "Discord.js" }))
-    expectVisibleStudies(["Smol Maiden", "Epic Selfbot"])
+    await expectVisibleStudies(["Smol Maiden", "Epic Selfbot"])
     await user.click(screen.getByRole("button", { name: "Clear filters" }))
-    expectVisibleStudies(allTitles)
+    await expectVisibleStudies(allTitles)
     expect(stacks.getByRole("button", { name: "Discord.js" })).toHaveAttribute("aria-pressed", "false")
   })
 

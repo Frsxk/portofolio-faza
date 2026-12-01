@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { motion } from "motion/react"
+import { AnimatePresence, motion } from "motion/react"
 
 import heroPortraitSrc from "@/assets/hero-portrait.jpg"
 import heroPortraitCampusSrc from "@/assets/hero-portrait-campus.jpg"
@@ -51,7 +51,13 @@ export function HeroSculpture({
             className="pointer-events-none size-60 max-w-full bg-primary-container motion-reduce:transition-none min-[600px]:size-72 min-[840px]:size-80"
             style={{ height: "auto" }}
           >
-            <img
+            <AnimatePresence initial={false}>
+            <motion.img
+              key={campus ? "campus" : "professional"}
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ ...expressiveMotion.spatial.default, opacity: expressiveMotion.effects.default }}
               src={campus ? heroPortraitCampusSrc : heroPortraitSrc}
               alt={
                 campus
@@ -65,6 +71,7 @@ export function HeroSculpture({
               decoding="async"
               className="object-top"
             />
+            </AnimatePresence>
           </Shape>
         </motion.div>
 

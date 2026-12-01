@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/m3e/accordion"
+import { Reveal } from "@/components/sections/reveal"
 import { SectionIntro } from "@/components/sections/section-intro"
 import type { PortfolioContent } from "@/content/types"
 
@@ -27,29 +28,31 @@ export function AtelierSection({ content }: { content: PortfolioContent }) {
         <div className="mt-10 grid grid-cols-1 gap-10 min-[600px]:gap-12 min-[840px]:grid-cols-2 min-[840px]:gap-16">
           <div className="min-w-0">
             <div className="space-y-8">
-              {atelier.principles.map((principle) => (
-                <article key={principle.id} aria-labelledby={`principle-${principle.id}`}>
-                  <h3
-                    id={`principle-${principle.id}`}
-                    className="text-title-large text-on-surface"
-                  >
-                    {principle.title}
-                  </h3>
-                  <p className="mt-3 max-w-[65ch] text-body-large text-on-surface-variant">
-                    {principle.body}
-                  </p>
-                </article>
+              {atelier.principles.map((principle, index) => (
+                <Reveal key={principle.id} delay={index * 0.06}>
+                  <article aria-labelledby={`principle-${principle.id}`}>
+                    <h3
+                      id={`principle-${principle.id}`}
+                      className="text-title-large text-on-surface"
+                    >
+                      {principle.title}
+                    </h3>
+                    <p className="mt-3 max-w-[65ch] text-body-large text-on-surface-variant">
+                      {principle.body}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
-            <aside className="mt-10 border-t border-outline-variant pt-6">
+            <Reveal render="aside" className="mt-10 border-t border-outline-variant pt-6">
               <h3 className="text-title-medium text-on-surface">{atelier.studioNote.title}</h3>
               <p className="mt-3 max-w-[65ch] text-body-medium text-on-surface-variant">
                 {atelier.studioNote.body}
               </p>
-            </aside>
+            </Reveal>
           </div>
 
-          <div className="min-w-0">
+          <Reveal className="min-w-0" delay={0.08}>
             <h3 id="capabilities-heading" className="mb-5 text-title-large text-on-surface">
               {atelier.capabilitiesHeading}
             </h3>
@@ -80,7 +83,7 @@ export function AtelierSection({ content }: { content: PortfolioContent }) {
                 </AccordionItem>
               ))}
             </Accordion>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

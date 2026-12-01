@@ -1,3 +1,4 @@
+import { useState } from "react"
 import type { Transition } from "motion/react"
 
 /**
@@ -30,3 +31,18 @@ export const expressiveMotion = {
     slow: materialSpring(800, 1),
   },
 } as const
+
+/**
+ * Whether reduced motion was on when the component mounted, read
+ * synchronously. Entrance animations only consult this for `initial`, which
+ * Motion applies once at mount, so the first render has to be right.
+ */
+export function useReducedMotionAtMount(): boolean {
+  const [reduce] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  return reduce
+}

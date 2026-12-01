@@ -10,9 +10,18 @@ import { toast } from "@/components/m3e/sonner"
 import { Textarea } from "@/components/m3e/textarea"
 import type { PortfolioContent, SocialBrand } from "@/content/types"
 
-// FormSubmit endpoint already used by the old portfolio. It delivers to
-// fazaalbanna0410@gmail.com. No test submission has been sent from here.
-const FORM_SUBMIT_URL = "https://formsubmit.co/2c7a81099a9584b7dfd2ef87615d7a2d"
+// FormSubmit's AJAX endpoint for the same alias the old portfolio's HTML
+// form posted to. It delivers to fazaalbanna0410@gmail.com. The plain
+// https://formsubmit.co/<alias> address only works for a native form post:
+// it answers fetch() with a redirect page, not JSON.
+const FORM_SUBMIT_URL = "https://formsubmit.co/ajax/2c7a81099a9584b7dfd2ef87615d7a2d"
+
+// FormSubmit reports success as `"success": "true"` (a string), so accept
+// either form.
+function isFormSubmitSuccess(body: unknown) {
+  if (!body || typeof body !== "object" || !("success" in body)) return false
+  return body.success === true || body.success === "true"
+}
 
 /*
  * Elsewhere button colors. These are the social networks' own brand
@@ -108,13 +117,15 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
     setSubmitState("sending")
     setSubmitStatus("Sending your message…")
     try {
-      const body = new FormData(form)
+      const fields = Object.fromEntries(new FormData(form))
       const response = await fetch(FORM_SUBMIT_URL, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(fields),
       })
       if (!response.ok) throw new Error(`FormSubmit answered ${response.status}`)
+      const result: unknown = await response.json()
+      if (!isFormSubmitSuccess(result)) throw new Error("FormSubmit did not confirm the message")
       setDraft({ name: "", email: "", subject: "", message: "" })
       setSubmitState("success")
       setSubmitStatus(`Message sent. I will reply to ${draft.email.trim()}.`)
@@ -186,7 +197,6 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
           <p id={`${id}-notice`} className="mb-7 text-body-medium text-on-surface-variant">{content.draftNotice}</p>
           <input type="hidden" name="_subject" value={draft.subject} />
           <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://faza-al-banna.netlify.app/#contact" />
           <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="grid gap-6 min-[600px]:grid-cols-2">
             <Field data-invalid={Boolean(errors.name)}>

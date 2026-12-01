@@ -219,7 +219,9 @@ describe("portfolio contact", () => {
 
   it("sends a valid message through FormSubmit and reports success", async () => {
     const user = userEvent.setup()
-    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true } as Response)
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      Response.json({ success: "true", message: "The form was submitted successfully." })
+    )
     renderPortfolio(<ContactSection content={portfolioContent.contact} />)
     const form = within(screen.getByRole("form", { name: "Send a message" }))
 
@@ -235,14 +237,25 @@ describe("portfolio contact", () => {
     await screen.findByText("Message sent. I will reply to ada@example.com.")
     expect(fetchMock).toHaveBeenCalledOnce()
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit]
-    expect(url).toBe("https://formsubmit.co/2c7a81099a9584b7dfd2ef87615d7a2d")
+    expect(url).toBe("https://formsubmit.co/ajax/2c7a81099a9584b7dfd2ef87615d7a2d")
     expect(init.method).toBe("POST")
+    expect(new Headers(init.headers).get("Content-Type")).toBe("application/json")
+    expect(JSON.parse(init.body as string)).toMatchObject({
+      name: "Ada",
+      email: "ada@example.com",
+      subject: "General inquiry",
+      _subject: "General inquiry",
+      message: "Hello, I would like to work with you on a project.",
+    })
     expect(form.getByRole("textbox", { name: "Name (required)" })).toHaveValue("")
   })
 
-  it("reports a failed send and lets the user retry", async () => {
+  it.each([
+    ["a network error", () => Promise.reject(new Error("Network down"))],
+    ["an unconfirmed reply", () => Promise.resolve(Response.json({ success: "false", message: "Rejected" }))],
+  ] as const)("reports a failed send after %s and lets the user retry", async (_case, reply) => {
     const user = userEvent.setup()
-    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Network down"))
+    vi.spyOn(globalThis, "fetch").mockImplementation(reply)
     renderPortfolio(<ContactSection content={portfolioContent.contact} />)
     const form = within(screen.getByRole("form", { name: "Send a message" }))
 

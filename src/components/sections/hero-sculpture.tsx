@@ -77,7 +77,7 @@ export function HeroSculpture({
           <Shape
             name="sunny"
             aria-hidden="true"
-            className="pointer-events-none size-20 bg-tertiary-container motion-reduce:transition-none min-[600px]:size-24"
+            className="pointer-events-none size-20 bg-tertiary-container motion-reduce:transition-none min-[600px]:size-24 dark:bg-tertiary"
           />
         </motion.div>
       </div>

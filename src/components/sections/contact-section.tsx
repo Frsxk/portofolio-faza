@@ -32,7 +32,7 @@ function isFormSubmitSuccess(body: unknown) {
  */
 const BRAND_BUTTON_CLASS: Record<SocialBrand, string> = {
   linkedin: "bg-[var(--brand-linkedin)] text-[var(--brand-on)]",
-  github: "bg-[var(--brand-github)] text-[var(--brand-on)]",
+  github: "bg-[var(--brand-github)] text-[var(--brand-github-on)]",
   instagram: "bg-[var(--brand-instagram)] text-[var(--brand-on)]",
   discord: "bg-[var(--brand-discord)] text-[var(--brand-on)]",
 }
@@ -168,7 +168,7 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
                 className="size-12 bg-on-tertiary-container motion-reduce:transition-none"
               />
             </div>
-            <Button type="button" variant="tonal" size="md" className="mt-5" disabled={copyState === "copying"} onClick={copyEmail} disableRipple={reducedMotion}>
+            <Button type="button" variant="filled" size="md" className="mt-5 bg-tertiary text-on-tertiary" disabled={copyState === "copying"} onClick={copyEmail} disableRipple={reducedMotion}>
               {copyState === "copying" ? "Copying address…" : copyState === "success" ? "Copy address again" : "Copy email address"}
             </Button>
             <p aria-live="polite" aria-atomic="true" className="mt-3 min-h-6 text-body-medium">{copyStatus}</p>

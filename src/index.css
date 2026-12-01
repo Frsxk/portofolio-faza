@@ -21,16 +21,24 @@
  * WCAG AA 4.5:1 (antislop-human contrast checker): LinkedIn 5.69,
  * GitHub 17.89, Instagram 5.11, Discord 4.61. Instagram uses the darker
  * #C13584, not #E1306C (4.34, fails). The same colors apply in light
- * and dark mode, because the button background is the brand color itself.
- * --brand-on is the white text on those fills, as a token so no literal
- * white sits in the component.
+ * and dark mode, except GitHub: its near-black fill disappears on the dark
+ * surface, so dark mode uses GitHub's own light mark color with dark text
+ * (16.44:1, and 17.03:1 against the dark page surface).
+ * --brand-on is the text on those fills, as a token so no literal white
+ * sits in the component.
  */
 :root {
   --brand-linkedin: #0a66c2;
   --brand-github: #181717;
+  --brand-github-on: #ffffff;
   --brand-instagram: #c13584;
   --brand-discord: #5865f2;
   --brand-on: #ffffff;
+}
+
+.dark {
+  --brand-github: #f0f6fc;
+  --brand-github-on: #181717;
 }
 
 @layer base {

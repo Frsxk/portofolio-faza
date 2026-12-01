@@ -93,7 +93,7 @@ export function HeroSculpture({
         </p>
         <dl className="mt-4 grid gap-3">
           {telemetry.specs.map((spec) => (
-            <div key={spec.label} className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 text-body-medium">
+            <div key={spec.label} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4 text-body-medium">
               <dt className="break-words text-on-surface-variant">{spec.label}</dt>
               <dd className="break-words text-end text-on-surface">{spec.value}</dd>
             </div>

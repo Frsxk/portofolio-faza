@@ -18,7 +18,7 @@ export function HeroSection({
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative py-12 min-[600px]:py-16 min-[840px]:py-24"
+      className="relative pt-12 pb-4 min-[600px]:pt-16 min-[840px]:pt-24 min-[840px]:pb-8"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 min-[600px]:px-6 min-[840px]:grid-cols-12 min-[840px]:gap-12 min-[840px]:px-8">
         <div className="flex min-w-0 flex-col items-start min-[840px]:col-span-7">

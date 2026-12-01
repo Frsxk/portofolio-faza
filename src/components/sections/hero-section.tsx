@@ -7,10 +7,10 @@ import type { PortfolioContent } from "@/content/types"
 
 export function HeroSection({
   identity,
-  sampleDisclosure,
+  tagline,
 }: {
   identity: PortfolioContent["identity"]
-  sampleDisclosure: string
+  tagline: string
 }) {
   const prefersReducedMotion = useReducedMotion() ?? true
 
@@ -52,7 +52,7 @@ export function HeroSection({
             </Button>
           </div>
           <p className="mt-6 max-w-[62ch] rounded-lg border border-outline-variant/50 bg-surface-container-low px-3.5 py-2.5 text-body-medium text-on-surface-variant">
-            {sampleDisclosure}
+            {tagline}
           </p>
         </div>
         <div className="flex min-w-0 justify-center min-[840px]:col-span-5 min-[840px]:justify-end">

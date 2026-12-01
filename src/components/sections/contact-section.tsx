@@ -155,7 +155,7 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
           <div className="mt-8 rounded-xl bg-tertiary-container p-5 text-on-tertiary-container min-[600px]:p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-label-large">{content.isSampleEmail ? "Sample email address" : "Email address"}</p>
+                <p className="text-label-large">Email address</p>
                 <p className="mt-2 text-title-medium break-words select-text min-[600px]:text-title-large">{content.email}</p>
               </div>
               <Shape
@@ -164,7 +164,6 @@ export function ContactSection({ content }: { content: PortfolioContent["contact
                 className="size-12 bg-on-tertiary-container motion-reduce:transition-none"
               />
             </div>
-            {content.isSampleEmail && <p className="mt-3 text-body-medium">{content.sampleEmailNote}</p>}
             <Button type="button" variant="tonal" size="md" className="mt-5" disabled={copyState === "copying"} onClick={copyEmail} disableRipple={reducedMotion}>
               {copyState === "copying" ? "Copying address…" : copyState === "success" ? "Copy address again" : "Copy email address"}
             </Button>

@@ -53,7 +53,6 @@ export interface ProjectStudy {
   title: string
   subtitle: string
   featured: boolean
-  isSample: boolean
   category: WorkCategory
   editionTag: string
   role: string
@@ -78,9 +77,9 @@ export interface CapabilityDomain {
 
 export interface PortfolioContent {
   meta: {
-    isSample: boolean
     editionLabel: string
-    sampleDisclosure: string
+    /** One-line summary shown under the hero buttons and in the mobile menu. */
+    tagline: string
     siteTitle: string
     siteDescription: string
   }
@@ -139,8 +138,6 @@ export interface PortfolioContent {
     heading: string
     lead: string
     email: string
-    isSampleEmail: boolean
-    sampleEmailNote: string
     workingNotes: string
     draftNotice: string
     subjectPresets: readonly string[]

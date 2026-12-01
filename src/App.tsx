@@ -55,7 +55,7 @@ function App() {
       <main id="main-content" tabIndex={-1} className="focus-ring">
         <HeroSection
           identity={portfolioContent.identity}
-          sampleDisclosure={portfolioContent.meta.sampleDisclosure}
+          tagline={portfolioContent.meta.tagline}
         />
         <WorkSection content={portfolioContent} featured={featured} supporting={supporting} />
         <AtelierSection content={portfolioContent} />

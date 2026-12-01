@@ -16,7 +16,6 @@ const studies = [
     title: "NimeNime Hub",
     subtitle: "Anime and manga updates, in one blog",
     featured: true,
-    isSample: false,
     category: "interface",
     editionTag: "Timedoor Academy Final Project",
     role: "Web development",
@@ -68,7 +67,6 @@ const studies = [
     title: "Knight of the Night",
     subtitle: "An adventure RPG that runs in the browser",
     featured: false,
-    isSample: false,
     category: "interface",
     editionTag: "Timedoor Academy Final Project",
     role: "Game development",
@@ -120,7 +118,6 @@ const studies = [
     title: "Smol Maiden",
     subtitle: "A Discord bot for channel organization",
     featured: false,
-    isSample: false,
     category: "systems",
     editionTag: "Independent Project",
     role: "Discord bot development",
@@ -168,7 +165,6 @@ const studies = [
     title: "Epic Selfbot",
     subtitle: "Automation for the Epic RPG Discord bot",
     featured: false,
-    isSample: false,
     category: "tooling",
     editionTag: "Independent Project",
     role: "Discord automation",
@@ -219,7 +215,6 @@ const studies = [
     title: "Portfolio (This Website)",
     subtitle: "This portfolio, rebuilt as one page",
     featured: false,
-    isSample: false,
     category: "interface",
     editionTag: "Personal Portfolio",
     role: "Design & development",
@@ -269,9 +264,8 @@ const studies = [
 
 export const portfolioContent: PortfolioContent = {
   meta: {
-    isSample: false,
     editionLabel: "Portfolio",
-    sampleDisclosure:
+    tagline:
       "Information Systems student at University of Indonesia, based in Jakarta, Indonesia.",
     siteTitle: "Muhammad Faza Al-Banna | Information Systems Student & Developer",
     siteDescription:
@@ -385,8 +379,6 @@ export const portfolioContent: PortfolioContent = {
     heading: "Get in touch",
     lead: "I am always open to discussing new opportunities, collaborations, or just having a chat about technology.",
     email: "fazaalbanna0410@gmail.com",
-    isSampleEmail: false,
-    sampleEmailNote: "",
     workingNotes: "Based in Jakarta, Indonesia. Usually responds within 24 hours. Open to opportunities.",
     draftNotice:
       "This form sends your message to fazaalbanna0410@gmail.com. It does not open your email app.",

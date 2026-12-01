@@ -143,7 +143,7 @@ export function SiteHeader({
                   </nav>
                 </div>
                 <p className="mt-8 text-body-medium text-on-surface-variant">
-                  {content.meta.sampleDisclosure}
+                  {content.meta.tagline}
                 </p>
               </SheetContent>
             </Sheet>

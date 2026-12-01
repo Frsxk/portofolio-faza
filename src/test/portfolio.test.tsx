@@ -35,7 +35,7 @@ afterEach(() => {
 })
 
 describe("portfolio real content", () => {
-  it("lists real projects and a working contact address, with no sample flags", () => {
+  it("lists the five projects and the contact address", () => {
     renderPortfolio(
       <>
         <WorkSection content={portfolioContent} featured={featured} supporting={supporting} />
@@ -44,18 +44,13 @@ describe("portfolio real content", () => {
     )
 
     expect(portfolioContent.projects).toHaveLength(5)
-    expect(portfolioContent.meta.isSample).toBe(false)
     expect(featured.title).toBe("NimeNime Hub")
     for (const project of portfolioContent.projects) {
-      expect(project.isSample).toBe(false)
-      expect(project.editionTag).not.toMatch(/sample|synthetic/i)
       const article = screen.getByRole("article", { name: project.title })
       expect(within(article).getByText(project.editionTag, { exact: true })).toBeVisible()
     }
 
-    expect(portfolioContent.contact.isSampleEmail).toBe(false)
     expect(portfolioContent.contact.email).toBe("fazaalbanna0410@gmail.com")
-    expect(screen.queryByText("Sample email address", { exact: true })).not.toBeInTheDocument()
     expect(screen.getByText("Email address", { exact: true })).toBeVisible()
     expect(screen.getByText(portfolioContent.contact.email, { exact: true })).toBeVisible()
   })
@@ -82,7 +77,7 @@ describe("portfolio hero", () => {
     renderPortfolio(
       <HeroSection
         identity={portfolioContent.identity}
-        sampleDisclosure={portfolioContent.meta.sampleDisclosure}
+        tagline={portfolioContent.meta.tagline}
       />
     )
     const portrait = screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")
@@ -95,7 +90,7 @@ describe("portfolio hero", () => {
     renderPortfolio(
       <HeroSection
         identity={portfolioContent.identity}
-        sampleDisclosure={portfolioContent.meta.sampleDisclosure}
+        tagline={portfolioContent.meta.tagline}
       />
     )
     const professional = screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")

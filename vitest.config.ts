@@ -8,6 +8,9 @@ export default mergeConfig(
     test: {
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],
+      // Vitest blanks CSS imports by default. palette.test.ts reads this file
+      // with ?raw to compare it against the generated scheme.
+      css: { include: [/palette\.css/] },
       clearMocks: true,
       restoreMocks: true,
       server: {

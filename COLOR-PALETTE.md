@@ -127,6 +127,8 @@ Variables are `--portfolio-color-success`, `--portfolio-color-on-success`, etc. 
 
 ### Provider configuration
 
+> **This portfolio:** `palette.css` matches the generated scheme exactly, so the site mounts only `ColorModeProvider` and not `M3ThemeProvider`. That keeps Material Color Utilities out of the browser bundle. `src/test/palette.test.ts` regenerates the scheme from `theme.config.ts` and fails if the two drift. A project that does mount `M3eProvider` should configure it as below.
+
 ```tsx
 import { tidalInkTheme } from "./theme.config"
 import { M3eProvider } from "@/components/m3e/m3e-provider"

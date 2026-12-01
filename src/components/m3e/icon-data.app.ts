@@ -8,9 +8,6 @@ const data: IconifyJSON = {
   "width": 24,
   "height": 24,
   "icons": {
-    "architecture-rounded": {
-      "body": "<path fill=\"currentColor\" d=\"m11.1 11.9l-2.7 7.45q-.025.075-.125.175l-.8.775q-.225.225-.512.113T6.625 20l-.1-1.075l.025-.225l2.8-7.75q.375.35.813.588t.937.362m-1.225-1.775Q9 9.25 9 8q0-.975.563-1.737T11 5.2V4q0-.425.288-.712T12 3t.713.288T13 4v1.2q.875.3 1.438 1.063T15 8q0 1.25-.875 2.125T12 11t-2.125-.875m2.838-1.412Q13 8.425 13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9t.713-.288M12.9 11.9q.5-.125.938-.363t.812-.587l2.8 7.75q.025.075.025.225l-.1 1.075q-.05.3-.338.413t-.512-.113l-.8-.775l-.125-.175z\"/>"
-    },
     "arrow-downward-rounded": {
       "body": "<path fill=\"currentColor\" d=\"M11 16.175V5q0-.425.288-.712T12 4t.713.288T13 5v11.175l4.9-4.9q.3-.3.7-.288t.7.313q.275.3.287.7t-.287.7l-6.6 6.6q-.15.15-.325.213t-.375.062t-.375-.062t-.325-.213l-6.6-6.6q-.275-.275-.275-.687T4.7 11.3q.3-.3.713-.3t.712.3z\"/>"
     },
@@ -46,9 +43,6 @@ const data: IconifyJSON = {
     }
   },
   "aliases": {
-    "architecture-outline-rounded": {
-      "parent": "architecture-rounded"
-    },
     "arrow-downward-outline-rounded": {
       "parent": "arrow-downward-rounded"
     },

@@ -69,7 +69,7 @@ describe("portfolio real content", () => {
 
     for (const project of portfolioContent.projects) {
       expect(project.schematic.isIllustration).toBe(false)
-      expect(project.schematic.src).toMatch(/^(https:\/\/|data:image\/)/)
+      expect(project.schematic.src).toMatch(/^(https:\/\/|\/)/)
       const article = screen.getByRole("article", { name: project.title })
       expect(within(article).getByAltText(/screenshot/i)).toBeVisible()
     }
@@ -87,7 +87,7 @@ describe("portfolio hero", () => {
     )
     const portrait = screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")
     expect(portrait).toBeVisible()
-    expect(portrait).toHaveAttribute("src", expect.stringContaining("data:image/jpeg;base64,"))
+    expect(portrait).toHaveAttribute("src", expect.stringContaining("hero-portrait.jpg"))
   })
 
   it("toggles between the professional and campus photos", async () => {
@@ -100,14 +100,14 @@ describe("portfolio hero", () => {
     )
     const professional = screen.getByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")
     const professionalSrc = professional.getAttribute("src")
-    expect(professionalSrc).toContain("data:image/jpeg;base64,")
+    expect(professionalSrc).toContain("hero-portrait.jpg")
 
     await user.click(screen.getByRole("button", { name: "Switch to campus photo" }))
     const campus = screen.getByAltText(
       "Portrait of Muhammad Faza Al-Banna in a yellow Universitas Indonesia jacket on campus"
     )
     expect(campus).toBeVisible()
-    expect(campus.getAttribute("src")).toContain("data:image/jpeg;base64,")
+    expect(campus.getAttribute("src")).toContain("hero-portrait-campus.jpg")
     expect(campus.getAttribute("src")).not.toBe(professionalSrc)
     expect(screen.queryByAltText("Portrait of Muhammad Faza Al-Banna in a formal suit")).not.toBeInTheDocument()
 

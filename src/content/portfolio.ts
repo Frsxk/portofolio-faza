@@ -6,7 +6,7 @@
 // short reconstructions from the stated stack and description, not verbatim
 // source excerpts. Replace them with real excerpts when the project repos
 // are reviewed.
-import { PROJECT_05_SCREENSHOT_SRC } from "@/assets/project-05-screenshot"
+import project05ScreenshotSrc from "@/assets/project-05-screenshot.jpg"
 import type { PortfolioContent, ProjectStudy } from "./types"
 
 const studies = [
@@ -238,7 +238,7 @@ const studies = [
       live: "https://faza-al-banna.netlify.app",
     },
     schematic: {
-      src: PROJECT_05_SCREENSHOT_SRC,
+      src: project05ScreenshotSrc,
       alt: "Screenshot of the rebuilt portfolio home page: the hero with the owner's headline, professional portrait in the arch frame, real project photos, and brand-coloured social links.",
       caption: "The rebuilt site. One page, hero first.",
       aspectWidth: 800,

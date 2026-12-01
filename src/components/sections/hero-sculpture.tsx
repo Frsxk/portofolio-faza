@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
 import { motion } from "motion/react"
 
-import { HERO_PORTRAIT_SRC } from "@/assets/hero-portrait"
-import { HERO_PORTRAIT_CAMPUS_SRC } from "@/assets/hero-portrait-campus"
+import heroPortraitSrc from "@/assets/hero-portrait.jpg"
+import heroPortraitCampusSrc from "@/assets/hero-portrait-campus.jpg"
 import { Shape } from "@/components/m3e/shape"
 import { Toggle } from "@/components/m3e/toggle"
 import type { PortfolioContent } from "@/content/types"
@@ -54,7 +54,7 @@ export function HeroSculpture({
             style={{ height: "auto" }}
           >
             <img
-              src={campus ? HERO_PORTRAIT_CAMPUS_SRC : HERO_PORTRAIT_SRC}
+              src={campus ? heroPortraitCampusSrc : heroPortraitSrc}
               alt={
                 campus
                   ? "Portrait of Muhammad Faza Al-Banna in a yellow Universitas Indonesia jacket on campus"
@@ -63,6 +63,7 @@ export function HeroSculpture({
               width={400}
               height={600}
               loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="object-top"
             />

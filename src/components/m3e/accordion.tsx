@@ -3,7 +3,6 @@ import { cn } from "@/lib/m3e/cn"
 import { Ripple } from "@/components/m3e/ripple"
 import {
   KeyboardArrowDownIcon,
-  KeyboardArrowUpIcon,
 } from "@/components/m3e/symbols"
 
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
@@ -48,11 +47,7 @@ function AccordionTrigger({
         {children}
         <KeyboardArrowDownIcon
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-        />
-        <KeyboardArrowUpIcon
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
+          className="pointer-events-none shrink-0 transition-transform motion-spatial-fast group-aria-expanded/accordion-trigger:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

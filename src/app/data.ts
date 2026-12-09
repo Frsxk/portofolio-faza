@@ -16,7 +16,7 @@ import portfolioImage from "../assets/projects/portfolio.webp"
 export const person = {
   name: "Muhammad Faza Al-Banna",
   email: "hello@frxskie.me",
-  intro: "I’m an Information Systems student at the University of Indonesia. I build websites, browser games, and Discord bots.",
+  intro: "I study Information Systems at the University of Indonesia. I build tools for the things people juggle every day, from picking classes to planning the next homecare visit.",
   city: "Jakarta, Indonesia",
   availability: "Open to opportunities",
   now: "Studying software development, databases, and systems analysis",
@@ -38,7 +38,7 @@ export const person = {
 export const about = {
   statement: "I got into programming because I wanted to understand how the digital systems I use every day actually work.",
   bio: [
-    "At the University of Indonesia, I study how software, data, and people fit together. Building a game in Phaser and teaching myself Discord.js gave me two very different ways to put that curiosity to work.",
+    "I learned JavaScript by building a browser game and teaching a Discord bot to manage channels. These days I’m just as interested in what happens behind a screen. What should a registration system do when two classes overlap? Who gets the final say before a care plan reaches a patient?",
     "My interests span web and game development, software engineering, and open source. Through Dicoding, I’ve also been exploring cloud computing, artificial intelligence, and machine learning.",
   ],
 }
@@ -304,12 +304,12 @@ export const toolbox: { group: string; shape: ShapeName; items: string[] }[] = [
   {
     group: "Libraries and runtimes",
     shape: "6-sided-cookie",
-    items: ["React", "Node.js", "Discord.js", "Phaser 3", "Tailwind CSS"],
+    items: ["React", "Next.js", "Node.js", "Elysia", "NestJS", "Discord.js", "Phaser 3"],
   },
   {
     group: "Development tools",
     shape: "sunny",
-    items: ["Git", "npm", "Vite", "Netlify"],
+    items: ["Git", "Vite", "PostgreSQL", "Prisma", "Docker", "Netlify"],
   },
 ]
 

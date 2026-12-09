@@ -10,6 +10,7 @@ import portfolioImage from "../assets/projects/portfolio.webp"
 
 export const person = {
   name: "Muhammad Faza Al-Banna",
+  email: "hello@frxskie.me",
   intro: "I’m an Information Systems student at the University of Indonesia. I build websites, browser games, and Discord bots.",
   city: "Jakarta, Indonesia",
   availability: "Open to opportunities",

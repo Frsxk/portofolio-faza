@@ -2,6 +2,11 @@ import type { ShapeName } from "@/components/m3e/shape"
 
 import casualPhoto from "../assets/profile.jpeg"
 import professionalPhoto from "../assets/profile_professional.jpg"
+import nimenimeImage from "../assets/projects/nimenime.webp"
+import knightImage from "../assets/projects/knight.webp"
+import smolImage from "../assets/projects/smol.webp"
+import epicImage from "../assets/projects/epic.webp"
+import portfolioImage from "../assets/projects/portfolio.webp"
 
 export const person = {
   name: "Muhammad Faza Al-Banna",
@@ -76,7 +81,8 @@ export const experience: Role[] = [
   },
 ]
 
-export type Kind = "Product" | "Motion" | "Tools"
+export const projectKinds = ["Web", "Games", "Discord"] as const
+export type Kind = (typeof projectKinds)[number]
 
 export type ArtShape = {
   name: ShapeName
@@ -93,12 +99,14 @@ export type ArtShape = {
 export type Project = {
   id: string
   title: string
-  year: string
   role: string
   kinds: Kind[]
   blurb: string
   description: string
-  outcomes: string[]
+  image: string
+  imageAlt: string
+  github?: string
+  live?: string
   stack: string[]
   bg: string
   art: ArtShape[]
@@ -106,16 +114,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "tidewater",
-    title: "Tidewater motion system",
-    year: "2025",
-    role: "Lead, design and code",
-    kinds: ["Product", "Motion"],
-    blurb: "One set of springs for every screen in a banking app.",
-    description:
-      "Tidewater's apps had grown three different ideas of how things should move. I audited 120 transitions, reduced them to six named springs, and shipped them as tokens that designers use in Figma and engineers use in code.",
-    outcomes: ["6 springs replace 40 easing curves", "Shared by iOS, Android and web", "Crash-free rate unchanged at launch"],
-    stack: ["Figma", "React Native", "Motion", "Style Dictionary"],
+    id: "nimenime-hub",
+    title: "NimeNime Hub",
+    role: "Timedoor Academy · Web Development",
+    kinds: ["Web"],
+    blurb: "A blog for anime and manga updates.",
+    description: "I built NimeNime Hub from scratch with HTML, CSS, and JavaScript for my final project in Timedoor Academy’s Web Developer Program.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    image: nimenimeImage,
+    imageAlt: "NimeNime Hub website",
+    github: "https://github.com/Frsxk/weeb-site",
+    live: "https://nimenime.netlify.app",
     bg: "bg-primary-container",
     art: [
       { name: "4-sided-cookie", hover: "8-leaf-clover", fill: "bg-primary", x: 8, y: 14, size: 58, rotate: -12 },
@@ -124,16 +133,17 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "loom",
-    title: "Loom Kit",
-    year: "2024",
-    role: "Creator, open source",
-    kinds: ["Tools"],
-    blurb: "An open-source React kit for accessible, animated forms.",
-    description:
-      "Loom Kit gives teams form fields that animate their validation states without losing focus or screen reader context. It started as a weekend project and now has a few hundred companies using it.",
-    outcomes: ["4.2k GitHub stars", "Zero axe violations in the docs", "Used in 300+ production apps"],
-    stack: ["TypeScript", "React", "Base UI", "Vitest"],
+    id: "knight-of-the-night",
+    title: "Knight of The Night",
+    role: "Timedoor Academy · Game Development",
+    kinds: ["Games"],
+    blurb: "An adventure RPG you can play in the browser.",
+    description: "I made Knight of The Night with Phaser 3 as my final project in Timedoor Academy’s Game Development Program.",
+    stack: ["Phaser 3", "Node.js"],
+    image: knightImage,
+    imageAlt: "Knight of The Night game",
+    github: "https://github.com/Frsxk/knight-of-the-night",
+    live: "https://knight-of-the-night.netlify.app/",
     bg: "bg-tertiary-container",
     art: [
       { name: "hexagon", hover: "gem", fill: "bg-tertiary", x: 14, y: 18, size: 44, rotate: 0 },
@@ -141,16 +151,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "fieldnotes",
-    title: "Field Notes",
-    year: "2024",
-    role: "Product designer",
-    kinds: ["Product"],
-    blurb: "A note-taking app for botanists working offline.",
-    description:
-      "Botanists record observations in places with no signal and gloves on. Field Notes uses large targets, voice capture and a sync queue you can actually see.",
-    outcomes: ["Used by 3 university herbaria", "Notes logged 2.4x faster than paper"],
-    stack: ["Figma", "SwiftUI", "SQLite"],
+    id: "smol-maiden",
+    title: "Smol Maiden",
+    role: "Independent project",
+    kinds: ["Discord"],
+    blurb: "A multipurpose Discord bot for organizing channels.",
+    description: "I taught myself Discord.js v13 while building Smol Maiden. The bot helps organize server channels. Its source code is private.",
+    stack: ["Discord.js", "Node.js"],
+    image: smolImage,
+    imageAlt: "Smol Maiden Discord application",
     bg: "bg-secondary-container",
     art: [
       { name: "flower", hover: "4-leaf-clover", fill: "bg-secondary", x: 10, y: 10, size: 50, rotate: 0 },
@@ -158,16 +167,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "pulse",
-    title: "Pulse Board",
-    year: "2022",
-    role: "Front-end lead",
-    kinds: ["Product", "Tools"],
-    blurb: "Live departure boards for 40 transit stations.",
-    description:
-      "Pulse Board shows departures, delays and platform changes on station screens. The hard part was motion that tells you something changed without making a whole platform look up at once.",
-    outcomes: ["40 stations, 1 codebase", "Delay notices read 30% faster in tests"],
-    stack: ["TypeScript", "Canvas", "WebSockets"],
+    id: "epic-selfbot",
+    title: "Epic Selfbot",
+    role: "Discord automation",
+    kinds: ["Discord"],
+    blurb: "A configurable automation tool for Epic RPG.",
+    description: "I built Epic Selfbot with Discord.js to automate repetitive actions for players of the Epic RPG Discord bot.",
+    stack: ["Discord.js", "Node.js"],
+    image: epicImage,
+    imageAlt: "Epic Selfbot project",
+    github: "https://github.com/Frsxk/Epic-selfbot",
     bg: "bg-surface-container-highest",
     art: [
       { name: "arrow", hover: "slanted", fill: "bg-primary", x: 12, y: 22, size: 40, rotate: 90 },
@@ -176,57 +185,40 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "morphlab",
-    title: "Morph Lab",
-    year: "2025",
-    role: "Side project",
-    kinds: ["Motion", "Tools"],
-    blurb: "A playground for morphing between any two shapes.",
-    description:
-      "Morph Lab lets you drop in two SVG shapes and tune the spring that morphs between them. It exports the result as CSS, Lottie or a React component.",
-    outcomes: ["12k visitors in launch week", "Featured in a design newsletter"],
-    stack: ["React", "Motion", "WebGL"],
+    id: "portfolio",
+    title: "Personal Portfolio",
+    role: "Personal website",
+    kinds: ["Web"],
+    blurb: "The site you’re exploring now.",
+    description: "This is where I share my projects, experience, and the tools I work with. The current version uses React, TypeScript, and Material 3 Expressive components.",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    image: portfolioImage,
+    imageAlt: "Earlier version of Faza’s portfolio",
+    github: "https://github.com/Frsxk/portofolio-faza",
+    live: "https://faza-al-banna.netlify.app",
     bg: "bg-primary",
     art: [
       { name: "burst", hover: "soft-boom", fill: "bg-primary-container", x: 18, y: 12, size: 56, rotate: 0 },
       { name: "heart", hover: "ghost-ish", fill: "bg-tertiary-container", x: 58, y: 50, size: 30, rotate: -8 },
     ],
   },
-  {
-    id: "sprout",
-    title: "Sprout onboarding",
-    year: "2021",
-    role: "Motion designer",
-    kinds: ["Motion"],
-    blurb: "Onboarding for a reading app for kids aged 5 to 8.",
-    description:
-      "Kids skip text. Sprout's onboarding teaches the app through characters that react to taps, so a child learns by trying things rather than reading instructions.",
-    outcomes: ["Onboarding completion up from 61% to 88%", "Built in Rive, shipped on iOS and Android"],
-    stack: ["Rive", "After Effects", "Kotlin"],
-    bg: "bg-tertiary",
-    art: [
-      { name: "puffy", hover: "very-sunny", fill: "bg-tertiary-container", x: 10, y: 20, size: 46, rotate: 0 },
-      { name: "triangle", hover: "diamond", fill: "bg-on-tertiary", x: 58, y: 24, size: 26, rotate: 14 },
-      { name: "9-sided-cookie", hover: "12-sided-cookie", fill: "bg-secondary-container", x: 54, y: 58, size: 24, rotate: 0 },
-    ],
-  },
 ]
 
 export const toolbox: { group: string; shape: ShapeName; items: string[] }[] = [
   {
-    group: "Design",
+    group: "Languages",
     shape: "4-leaf-clover",
-    items: ["Figma", "Prototyping", "Design systems", "Typography", "Interaction design", "User research"],
+    items: ["Python", "Java", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
-    group: "Engineering",
+    group: "Libraries and runtimes",
     shape: "6-sided-cookie",
-    items: ["TypeScript", "React", "CSS and Tailwind", "Accessibility", "WebGL", "Performance"],
+    items: ["React", "Node.js", "Discord.js", "Phaser 3", "Tailwind CSS"],
   },
   {
-    group: "Motion",
+    group: "Development tools",
     shape: "sunny",
-    items: ["Motion", "GSAP", "Rive", "Lottie", "After Effects", "Spring physics"],
+    items: ["Git", "npm", "Vite", "Netlify"],
   },
 ]
 

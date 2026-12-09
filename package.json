@@ -1,34 +1,41 @@
 {
-  "name": "portofolio-faza",
-  "private": true,
-  "type": "module",
+  "name": "faza-portfolio",
+  "version": "1.0.0",
   "scripts": {
-    "build": "react-router build && node netlify/prepare.js",
-    "dev": "react-router dev",
-    "dev:custom": "cross-env NODE_ENV=development node ./dev-server.js",
-    "start": "netlify serve",
-    "typecheck": "react-router typegen && tsc"
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "icons": "node scripts/gen-icons.mjs",
+    "brands": "node scripts/gen-brands.mjs"
   },
   "dependencies": {
-    "@netlify/functions": "^5.1.2",
-    "@react-router/node": "^7.13.0",
-    "isbot": "^5.1.35",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-router": "^7.13.0"
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/roboto-flex": "^5.3.0",
+    "@iconify/react": "^6.0.4",
+    "@material/material-color-utilities": "^0.4.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.4.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.0",
+    "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
-    "@react-router/dev": "^7.13.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "@types/express": "^5.0.6",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "cross-env": "^7.0.3",
-    "express": "^5.2.1",
-    "netlify-cli": "^23.15.1",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.1",
-    "vite-tsconfig-paths": "^6.1.1"
-  }
+    "@iconify-json/material-symbols": "^1.2.101",
+    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify/utils": "^3.1.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "type": "module"
 }

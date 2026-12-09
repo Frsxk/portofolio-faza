@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <!-- Placeholder illustration. Replace with your own photo (3:4 works best). -->
+  <rect width="300" height="400" fill="#F4D9A6"/>
+  <circle cx="70" cy="86" r="96" fill="#F9E6C2"/>
+  <path d="M0 330c60-20 120-24 300-10v80H0z" fill="#EBC888"/>
+  <!-- hoodie -->
+  <path d="M24 400c6-66 34-104 84-116h84c50 12 78 50 84 116z" fill="#E2694A"/>
+  <path d="M104 284c4 30 22 46 46 46s42-16 46-46z" fill="#C9553A"/>
+  <path d="M134 318v52M166 318v52" stroke="#F7EFE6" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="134" cy="372" r="5" fill="#F7EFE6"/>
+  <circle cx="166" cy="372" r="5" fill="#F7EFE6"/>
+  <path d="M70 400l10-50M230 400l-10-50" stroke="#C9553A" stroke-width="5" stroke-linecap="round"/>
+  <!-- neck -->
+  <path d="M128 236h44v48c0 12-10 22-22 22s-22-10-22-22z" fill="#B47A58"/>
+  <!-- headphones resting on the neck -->
+  <path d="M112 280c4 18 20 28 38 28s34-10 38-28" fill="none" stroke="#2E2D35" stroke-width="8" stroke-linecap="round"/>
+  <rect x="98" y="262" width="22" height="30" rx="10" fill="#2E2D35"/>
+  <rect x="180" y="262" width="22" height="30" rx="10" fill="#2E2D35"/>
+  <!-- head -->
+  <ellipse cx="150" cy="186" rx="56" ry="68" fill="#C68E6A"/>
+  <ellipse cx="95" cy="194" rx="9" ry="14" fill="#B47A58"/>
+  <ellipse cx="205" cy="194" rx="9" ry="14" fill="#B47A58"/>
+  <!-- hair: loose curls -->
+  <g fill="#3A2620">
+    <circle cx="104" cy="150" r="24"/>
+    <circle cx="124" cy="122" r="26"/>
+    <circle cx="154" cy="112" r="28"/>
+    <circle cx="184" cy="124" r="26"/>
+    <circle cx="202" cy="152" r="24"/>
+    <circle cx="94" cy="180" r="16"/>
+    <circle cx="210" cy="182" r="16"/>
+    <circle cx="140" cy="140" r="20"/>
+    <circle cx="168" cy="140" r="20"/>
+  </g>
+  <!-- small hoop earring -->
+  <circle cx="205" cy="212" r="6" fill="none" stroke="#E8B64A" stroke-width="3"/>
+</svg>

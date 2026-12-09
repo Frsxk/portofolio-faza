@@ -1,9 +1,5 @@
+node_modules/
+dist/
+dist-single/
+.netlify/
 .DS_Store
-/node_modules/
-
-# React Router
-/.react-router/
-/build/
-
-# Netlify
-.netlify

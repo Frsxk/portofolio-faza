@@ -105,12 +105,10 @@ export function Contact() {
           <input type="hidden" name="_next" value={person.contactReturn} />
           <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
-          <div className="mt-2 flex justify-end">
-            <Button type="submit" size="lg">
-              Send message
-              <Icon name="send" data-icon="inline-end" />
-            </Button>
-          </div>
+          <Button type="submit" variant="filled" size="md" className="mt-2 w-full">
+            Send message
+            <Icon name="send" data-icon="inline-end" />
+          </Button>
         </form>
       </div>
 

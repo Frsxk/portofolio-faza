@@ -1,14 +1,23 @@
 [build]
 command = "npm run build"
-publish = "build/client"
+publish = "dist"
 
-[dev]
-command = "npm run dev"
-framework = "vite"
+[[redirects]]
+from = "/about"
+to = "/#about"
+status = 301
 
-# Set immutable caching for static files, because they have fingerprinted filenames
+[[redirects]]
+from = "/projects"
+to = "/#projects"
+status = 301
+
+[[redirects]]
+from = "/contact"
+to = "/#contact"
+status = 301
 
 [[headers]]
 for = "/assets/*"
 [headers.values]
-"Cache-Control" = "public, max-age=31560000, immutable"
+Cache-Control = "public, max-age=31536000, immutable"

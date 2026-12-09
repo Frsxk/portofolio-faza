@@ -4,6 +4,7 @@ import { Button } from "@/components/m3e/button"
 import { Icon } from "@/components/m3e/icon"
 import { Shape } from "@/components/m3e/shape"
 import { TextField } from "@/components/m3e/text-field"
+import { toast } from "@/components/m3e/toast"
 import brandIcons from "./brand-icons"
 import { registerIcons } from "@/components/m3e/icon"
 import { person } from "./data"
@@ -13,6 +14,15 @@ import { FlexTitle } from "./flex-title"
 registerIcons(brandIcons)
 
 export function Contact() {
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(person.email)
+      toast.add({ title: "Email copied", description: person.email, type: "success" })
+    } catch {
+      toast.add({ title: "Couldn’t copy email", description: "Select the address to copy it manually.", type: "error" })
+    }
+  }
+
   return (
     <section
       id="contact"
@@ -31,6 +41,24 @@ export function Contact() {
           >
             Want to work together or talk about a project? Get in touch.
           </p>
+          <p className="mt-10 text-title-large break-all select-all">{person.email}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Button size="md" onClick={copyEmail}>
+              <Icon name="content-copy" data-icon="inline-start" />
+              Copy email
+            </Button>
+            <Button
+              size="md"
+              variant="outlined"
+              className="border-on-primary-container/40 text-on-primary-container"
+              render={<a href={`mailto:${person.email}`} />}
+              role="link"
+              nativeButton={false}
+            >
+              <Icon name="mail" data-icon="inline-start" />
+              Open mail app
+            </Button>
+          </div>
           <ul className="mt-10 flex flex-wrap gap-3" aria-label="Elsewhere">
             {person.socials.map((s) => (
               <li key={s.label}>

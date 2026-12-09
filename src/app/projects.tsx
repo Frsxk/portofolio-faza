@@ -6,7 +6,7 @@ import { FilterChip } from "@/components/m3e/chip"
 import { Icon } from "@/components/m3e/icon"
 import { Shape } from "@/components/m3e/shape"
 import { cn } from "@/lib/m3e/cn"
-import { projects, toolbox, type Kind, type Project } from "./data"
+import { projectKinds, projects, toolbox, type Kind, type Project } from "./data"
 import { FlexTitle } from "./flex-title"
 
 const SPRING = { type: "spring" as const, stiffness: 260, damping: 26 }
@@ -89,7 +89,7 @@ function ProjectCard({
             </motion.h3>
             <p className="mt-2 max-w-[44ch] text-body-large text-on-surface-variant">{project.blurb}</p>
             <p className="mt-4 text-label-large text-on-surface-variant">
-              {project.year}, {project.kinds.join(" and ").toLowerCase()}
+              {project.kinds.join(" · ")}
             </p>
           </div>
           <motion.span
@@ -157,7 +157,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
       >
         <div className="overflow-y-auto overscroll-contain">
           <motion.div layoutId={`art-${project.id}`} className="relative aspect-[16/9] w-full overflow-hidden md:aspect-[16/7]" style={{ borderRadius: 40 }}>
-            <ProjectArt project={project} lively large />
+            <img src={project.image} alt={project.imageAlt} className="size-full bg-surface-container object-contain" />
           </motion.div>
           <motion.div
             className="grid gap-10 p-6 sm:p-10 md:grid-cols-[1.4fr_1fr]"
@@ -175,21 +175,27 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
                 {project.title}
               </motion.h3>
               <p className="mt-2 text-title-medium text-primary">
-                {project.role}, {project.year}
+                {project.role}
               </p>
               <p className="mt-6 max-w-[62ch] text-body-large text-on-surface">{project.description}</p>
+              {(project.live || project.github) && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {project.live && (
+                    <Button role="link" nativeButton={false} render={<a href={project.live} target="_blank" rel="noreferrer" />}>
+                      Visit site
+                      <Icon name="arrow-outward" data-icon="inline-end" />
+                    </Button>
+                  )}
+                  {project.github && (
+                    <Button variant="outlined" role="link" nativeButton={false} render={<a href={project.github} target="_blank" rel="noreferrer" />}>
+                      View on GitHub
+                    </Button>
+                  )}
+                </div>
+              )}
             </div>
             <div>
-              <h4 className="text-title-medium text-on-surface">What changed</h4>
-              <ul className="mt-3 space-y-2">
-                {project.outcomes.map((o) => (
-                  <li key={o} className="flex gap-3 rounded-2xl bg-surface-container-high px-4 py-3 text-body-medium text-on-surface">
-                    <Shape name="sunny" className="mt-0.5 size-4 bg-primary" />
-                    {o}
-                  </li>
-                ))}
-              </ul>
-              <h4 className="mt-8 text-title-medium text-on-surface">Built with</h4>
+              <h4 className="text-title-medium text-on-surface">Built with</h4>
               <p className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((s) => (
                   <span key={s} className="rounded-lg border border-outline-variant px-3 py-1.5 text-label-large text-on-surface-variant">
@@ -215,7 +221,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
   )
 }
 
-const FILTERS: ("All" | Kind)[] = ["All", "Product", "Motion", "Tools"]
+const FILTERS: ("All" | Kind)[] = ["All", ...projectKinds]
 
 function Toolbox() {
   const reduce = useReducedMotion()
@@ -227,7 +233,7 @@ function Toolbox() {
         </FlexTitle>
         <p className="flex items-center gap-2 text-body-large text-on-surface-variant">
           <Icon name="pan-tool" size={20} />
-          {reduce ? "What I work with every week." : "Grab a chip and fling it. It always comes back."}
+          {reduce ? "Languages, libraries, and tools I use." : "Grab a chip and fling it. It always comes back."}
         </p>
       </div>
       <div className="mt-10 grid gap-4 lg:grid-cols-3">

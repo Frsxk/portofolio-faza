@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./m3e/styles/m3e.css";
+
+@source "./m3e";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Roboto Flex, Latin only: weight 100–1000, width 25–151 */
+@font-face {
+  font-family: "Roboto Flex Variable";
+  font-style: oblique 0deg 10deg;
+  font-display: swap;
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  src: url("@fontsource-variable/roboto-flex/files/roboto-flex-latin-standard-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-surface font-sans text-on-surface antialiased;
+    color-scheme: light;
+    scroll-behavior: smooth;
+    /* colors glide when the visitor picks a new seed */
+    transition: background-color 600ms var(--md-sys-motion-easing-emphasized);
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-surface text-body-large text-on-surface;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-tertiary-container text-on-tertiary-container;
+  }
+  section[id] {
+    scroll-margin-top: 1rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* every themed surface eases into a new seed instead of snapping */
+html.theme-ease,
+html.theme-ease * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 600ms;
+  transition-timing-function: var(--md-sys-motion-easing-emphasized);
+}
+
+@utility font-flex {
+  font-family: var(--font-sans);
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}

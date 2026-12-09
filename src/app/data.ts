@@ -1,42 +1,34 @@
 import type { ShapeName } from "@/components/m3e/shape"
 
-import casualPhoto from "../assets/portrait-casual.svg"
-import professionalPhoto from "../assets/portrait-professional.svg"
-
-/* Placeholder content. Swap these for your own. */
+import casualPhoto from "../assets/profile.jpeg"
+import professionalPhoto from "../assets/profile_professional.jpg"
 
 export const person = {
+  name: "Muhammad Faza Al-Banna",
+  intro: "I’m an Information Systems student at the University of Indonesia. I build websites, browser games, and Discord bots.",
+  city: "Jakarta, Indonesia",
+  availability: "Open to opportunities",
+  now: "Studying software development, databases, and systems analysis",
+  cv: "https://docs.google.com/document/d/1acOrOqFPzBbbeMlfsPSdFH-n_0Dg4jNW/edit?usp=sharing&ouid=106393277389568316566&rtpof=true&sd=true",
   contactForm: "https://formsubmit.co/2c7a81099a9584b7dfd2ef87615d7a2d",
   contactReturn: "https://faza-al-banna.netlify.app/#contact",
-  first: "Juno",
-  last: "Hartley",
-  role: "Design engineer",
-  intro:
-    "I design and build interfaces that move: product UI, motion systems and the small tools that make both easier.",
-  city: "Rotterdam",
-  email: "hello@junohartley.example",
-  availability: "Taking on freelance work from March",
-  now: "Building a spring physics playground",
-  /* Front and back of the hero frame. Replace with your own photos (3:4). */
   photos: {
-    professional: { src: professionalPhoto, alt: "Portrait of Juno in work clothes", caption: "At work" },
-    casual: { src: casualPhoto, alt: "Portrait of Juno in a hoodie", caption: "Off the clock" },
+    professional: { src: professionalPhoto, alt: "Formal portrait of Muhammad Faza Al-Banna", caption: "Professional" },
+    casual: { src: casualPhoto, alt: "Casual portrait of Faza", caption: "At the campus" },
   },
-  /* `icon` is a Simple Icons name bundled in src/app/brand-icons.ts; colors are each platform's own */
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin", bg: "#0A66C2", fg: "#FFFFFF" },
-    { label: "GitHub", href: "https://github.com/", icon: "github", bg: "#F6F8FA", fg: "#1F2328" },
-    { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram", bg: "#C13584", fg: "#FFFFFF" },
-    { label: "Discord", href: "https://discord.com/", icon: "discord", bg: "#5865F2", fg: "#FFFFFF" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/faza-al-banna", icon: "linkedin", bg: "#0A66C2", fg: "#FFFFFF" },
+    { label: "GitHub", href: "https://github.com/Frsxk", icon: "github", bg: "#F6F8FA", fg: "#1F2328" },
+    { label: "Instagram", href: "https://instagram.com/faza_0810", icon: "instagram", bg: "#C13584", fg: "#FFFFFF" },
+    { label: "Discord", href: "https://discord.com/users/543313602942337035", icon: "discord", bg: "#5865F2", fg: "#FFFFFF" },
   ],
 }
 
 export const about = {
-  statement:
-    "I care about the half second between a tap and a response. That is where an interface either feels alive or feels broken.",
+  statement: "I got into programming because I wanted to understand how the digital systems I use every day actually work.",
   bio: [
-    "I started as a motion designer for games, moved into front-end engineering, and now work in the space between the two: prototyping in code, shipping design systems, and teaching teams how to make motion that helps rather than decorates.",
-    "Outside of work I make generative posters, run a small type club, and keep a running list of every loading spinner I have ever liked.",
+    "At the University of Indonesia, I study how software, data, and people fit together. Building a game in Phaser and teaching myself Discord.js gave me two very different ways to put that curiosity to work.",
+    "My interests span web and game development, software engineering, and open source. Through Dicoding, I’ve also been exploring cloud computing, artificial intelligence, and machine learning.",
   ],
 }
 
@@ -51,45 +43,35 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    years: "2023 to now",
-    title: "Staff design engineer",
-    company: "Tidewater Bank",
-    summary: "Leading the motion system and component library for the mobile and web apps.",
-    highlights: [
-      "Built a spring-based motion spec shared by iOS, Android and web",
-      "Cut time to ship a new screen from three weeks to five days",
-      "Mentor to four designers learning to prototype in code",
-    ],
+    years: "Jul 2025 – Present",
+    title: "Google Cloud Arcade Fasilitator",
+    company: "Dicoding · Google Cloud",
+    summary: "Joined the Google Cloud Arcade scholarship through Dicoding.",
+    highlights: ["Explore cloud computing, machine learning, and AI through game-based learning."],
     shape: "sunny",
   },
   {
-    years: "2020 to 2023",
-    title: "Senior front-end engineer",
-    company: "Northloop Studio",
-    summary: "Product UI for clients in transit, health and education.",
-    highlights: [
-      "Shipped a live transit board used in 40 stations",
-      "Introduced accessibility audits into every sprint",
-    ],
+    years: "Jan – Jun 2025",
+    title: "ElevAIte with Dicoding",
+    company: "Dicoding · Microsoft",
+    summary: "Followed Dicoding’s learning plans on Microsoft Learn.",
+    highlights: ["Studied artificial intelligence and data engineering."],
     shape: "8-leaf-clover",
   },
   {
-    years: "2018 to 2020",
-    title: "Motion designer",
-    company: "Kestrel Games",
-    summary: "Menus, transitions and UI animation for two console titles.",
-    highlights: [
-      "Designed the menu system for a title with 2M players",
-      "Wrote the studio's first motion guidelines",
-    ],
+    years: "Sep – Nov 2024",
+    title: "Front-End Web Development Intern",
+    company: "BEM Fasilkom UI",
+    summary: "Joined the PTI team in Sekolah BEM Fasilkom.",
+    highlights: ["Built a responsive, movie-themed website with React."],
     shape: "soft-burst",
   },
   {
-    years: "2016 to 2018",
-    title: "Junior designer",
-    company: "Parcel & Pine",
-    summary: "Brand, print and web work at a small agency. Learned to code on the side.",
-    highlights: ["Built the agency's first in-house website", "Designed 30+ brand identities"],
+    years: "2024 – Present",
+    title: "Information Systems Student",
+    company: "University of Indonesia",
+    summary: "Pursuing a bachelor’s degree in Information Systems.",
+    highlights: ["Focus areas include software development, database management, and systems analysis."],
     shape: "flower",
   },
 ]

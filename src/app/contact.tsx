@@ -88,7 +88,7 @@ export function Contact() {
 
       <footer className="wrap relative mt-28 flex flex-wrap items-center justify-between gap-4 text-body-medium text-on-primary-container/80">
         <p>
-          © {new Date().getFullYear()} {person.first} {person.last}
+          © {new Date().getFullYear()} {person.name}
         </p>
         <Button variant="text" size="sm" className="text-on-primary-container" render={<a href="#home" />} role="link" nativeButton={false}>
           <Icon name="keyboard-arrow-up" data-icon="inline-start" />

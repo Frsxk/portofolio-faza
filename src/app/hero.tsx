@@ -134,13 +134,13 @@ function FlexName() {
     }
   }, [reduce, pull, release])
 
-  const lines = [person.first, person.last]
+  const lines = person.name.split(" ")
   let n = 0
   return (
     <h1
-      className="relative z-10 font-flex text-[clamp(4.5rem,21vw,17rem)] leading-[0.82] tracking-[-0.02em] text-on-surface select-none sm:text-[clamp(4.5rem,17.5vw,15rem)] lg:text-[min(13.5vw,15rem)]"
+      className="relative z-10 font-flex text-[min(16cqw,9rem)] leading-[0.82] tracking-[-0.02em] text-on-surface select-none"
     >
-      <span className="sr-only">{`${person.first} ${person.last}`}</span>
+      <span className="sr-only">{person.name}</span>
       {lines.map((word) => (
         <span key={word} className="block whitespace-nowrap">
           {[...word].map((c) => {
@@ -405,7 +405,7 @@ export function Hero() {
       <div
         className="wrap grid gap-x-12 gap-y-10 [grid-template-areas:'name'_'visual'_'intro'_'swatch'] lg:min-h-[calc(100svh-12rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:[grid-template-areas:'name_visual'_'intro_swatch']"
       >
-        <div className="relative z-10 self-end [grid-area:name]">
+        <div className="relative z-10 min-w-0 self-end [container-type:inline-size] [grid-area:name]">
           <Greeting />
           <FlexName />
         </div>
@@ -419,12 +419,16 @@ export function Hero() {
             {person.intro}
           </motion.p>
           <motion.div {...appear(1.05)} className="mt-8 flex flex-wrap gap-3">
-            <Button size="md" render={<a href="#projects" />} nativeButton={false}>
+            <Button size="md" render={<a href="#projects" />} role="link" nativeButton={false}>
               <Icon name="arrow-downward" data-icon="inline-start" />
               See projects
             </Button>
-            <Button size="md" variant="tonal" render={<a href="#contact" />} nativeButton={false}>
+            <Button size="md" variant="tonal" render={<a href="#contact" />} role="link" nativeButton={false}>
               Say hello
+            </Button>
+            <Button size="md" variant="outlined" render={<a href={person.cv} target="_blank" rel="noreferrer" />} role="link" nativeButton={false}>
+              View my CV
+              <Icon name="arrow-outward" data-icon="inline-end" />
             </Button>
           </motion.div>
         </div>

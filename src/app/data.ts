@@ -2,6 +2,11 @@ import type { ShapeName } from "@/components/m3e/shape"
 
 import casualPhoto from "../assets/profile.jpeg"
 import professionalPhoto from "../assets/profile_professional.jpg"
+import materialFormsImage from "../assets/projects/material-forms.webp"
+import aisImage from "../assets/projects/ais-ng.webp"
+import forCareImage from "../assets/projects/forcare.webp"
+import synCareImage from "../assets/projects/syncare.webp"
+import tugasImage from "../assets/projects/tugas-tracker.webp"
 import nimenimeImage from "../assets/projects/nimenime.webp"
 import knightImage from "../assets/projects/knight.webp"
 import smolImage from "../assets/projects/smol.webp"
@@ -82,7 +87,7 @@ export const experience: Role[] = [
   },
 ]
 
-export const projectKinds = ["Web", "Games", "Discord"] as const
+export const projectKinds = ["Web", "Mobile", "Hackathon", "Games", "Discord"] as const
 export type Kind = (typeof projectKinds)[number]
 
 export type ArtShape = {
@@ -104,9 +109,8 @@ export type Project = {
   kinds: Kind[]
   blurb: string
   description: string
-  image: string
-  imageAlt: string
-  github?: string
+  screenshot: { src: string; alt: string }
+  repositories?: { label: string; href: string }[]
   live?: string
   stack: string[]
   bg: string
@@ -115,16 +119,121 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "material-forms",
+    title: "Material Forms",
+    role: "Full-stack development · RISTEK recruitment",
+    kinds: ["Web"],
+    blurb: "From a blank form to a chart of answers, all in one place.",
+    description: "I built both sides of Material Forms. Authors can mix eight question types, drag questions into order, and share a form while their edits save automatically. Once responses arrive, a rating gets a different chart from a multiple-choice question, and the raw answers are a CSV export away.",
+    screenshot: { src: materialFormsImage, alt: "Material Forms preview of a review form with multiple-choice and long-answer questions" },
+    stack: ["Next.js", "TypeScript", "Elysia", "Prisma", "PostgreSQL"],
+    live: "https://material-forms.netlify.app/",
+    repositories: [
+      { label: "Frontend on GitHub", href: "https://github.com/Frsxk/material-forms" },
+      { label: "API on GitHub", href: "https://github.com/Frsxk/material-backend" },
+    ],
+    bg: "bg-primary-container",
+    art: [
+      { name: "square", hover: "4-sided-cookie", fill: "bg-primary", x: 13, y: 14, size: 47, rotate: -8 },
+      { name: "pill", hover: "arch", fill: "bg-secondary", x: 54, y: 47, size: 34, rotate: 20 },
+      { name: "circle", hover: "sunny", fill: "bg-tertiary", x: 66, y: 12, size: 17, rotate: 0 },
+    ],
+  },
+  {
+    id: "ais-ng",
+    title: "AIS-NG",
+    role: "Full-stack development · COMPFEST recruitment",
+    kinds: ["Web"],
+    blurb: "Can this class fit my timetable and my credit limit?",
+    description: "I built an academic information system around the decisions students and lecturers make each semester. Students can assemble a timetable while the API checks overlapping sessions, available seats, and credit limits. Lecturers set assessment weights and publish grades that feed into the student’s transcript.",
+    screenshot: { src: aisImage, alt: "AIS-NG course registration showing 9 of 24 credits used and a Monday class that conflicts with Database Systems in a demo schedule" },
+    stack: ["React Router", "NestJS", "Drizzle ORM", "PostgreSQL"],
+    repositories: [
+      { label: "Frontend on GitHub", href: "https://github.com/Frsxk/ais-fe" },
+      { label: "API on GitHub", href: "https://github.com/Frsxk/ais-be" },
+    ],
+    bg: "bg-secondary-container",
+    art: [
+      { name: "diamond", hover: "gem", fill: "bg-secondary", x: 12, y: 9, size: 52, rotate: 5 },
+      { name: "semicircle", hover: "fan", fill: "bg-on-secondary-container", x: 49, y: 45, size: 39, rotate: -20 },
+    ],
+  },
+  {
+    id: "forcare",
+    title: "ForCare",
+    role: "Backend developer · Team fourgoat · Logicodix Hackathon",
+    kinds: ["Web", "Hackathon"],
+    blurb: "A homecare visit starts with a request. Both patient and nurse get a say in what happens next.",
+    description: "I built the backend for our team’s patient follow-up prototype. Patients can request a nurse’s available time, nurses can propose a change, and the patient confirms the new slot. I also worked on the review step that lets a nurse check AI-drafted guidance before sharing it with a patient.",
+    screenshot: { src: forCareImage, alt: "ForCare nurse’s view of a demo homecare visit, with the current appointment, a replacement time search, and a field for the patient’s reason for rescheduling" },
+    stack: ["TypeScript", "Bun", "Elysia", "PostgreSQL", "LangGraph"],
+    bg: "bg-tertiary-container",
+    art: [
+      { name: "heart", hover: "flower", fill: "bg-tertiary", x: 12, y: 18, size: 50, rotate: -8 },
+      { name: "arch", hover: "pill", fill: "bg-secondary", x: 55, y: 35, size: 34, rotate: 15 },
+    ],
+  },
+  {
+    id: "syncare",
+    title: "SynCare",
+    role: "Post-discharge care prototype · Hacktiv8 × IBM Hackathon",
+    kinds: ["Mobile", "Web", "Hackathon"],
+    blurb: "A patient checks in from home. A nurse can pick up the same thread from the ward.",
+    description: "SynCare explores the days after a heart-failure patient leaves hospital. In the Flutter app, a patient can record a check-in and revisit an approved care plan. A nurse sees that history in a separate dashboard and can review flagged changes. The hackathon prototype uses synthetic patient data.",
+    screenshot: { src: synCareImage, alt: "SynCare mobile home screen showing a synthetic patient’s check-in, care plan, and follow-up summary" },
+    stack: ["Flutter", "Dart", "Next.js", "Elysia", "Langflow"],
+    bg: "bg-primary-container",
+    art: [
+      { name: "oval", hover: "pill", fill: "bg-primary", x: 12, y: 15, size: 50, rotate: -25 },
+      { name: "4-leaf-clover", hover: "soft-burst", fill: "bg-tertiary", x: 53, y: 36, size: 37, rotate: 15 },
+    ],
+  },
+  {
+    id: "tugas-tracker",
+    title: "Tugas Tracker",
+    role: "Full-stack development · RISTEK Web Dev Open Class",
+    kinds: ["Web"],
+    blurb: "One board for the quiz, the lab report, and everything else due this week.",
+    description: "What should I work on next? I built Tugas Tracker to make that decision easier. Each assignment carries its course and deadline onto a board where students can move it from pending to in progress to complete. It was my final project for RISTEK’s Web Dev Open Class.",
+    screenshot: { src: tugasImage, alt: "Tugas Tracker sample assignment board with tasks grouped by progress" },
+    stack: ["Next.js", "Express", "Prisma", "TypeScript"],
+    live: "https://tugas-tracker.netlify.app/",
+    repositories: [
+      { label: "Frontend on GitHub", href: "https://github.com/Frsxk/tugas-tracker-ristek" },
+      { label: "API on GitHub", href: "https://github.com/Frsxk/tugas-tracker-backend" },
+    ],
+    bg: "bg-surface-container-highest",
+    art: [
+      { name: "square", hover: "puffy-diamond", fill: "bg-secondary", x: 10, y: 16, size: 42, rotate: -12 },
+      { name: "arrow", hover: "slanted", fill: "bg-primary", x: 47, y: 40, size: 40, rotate: 0 },
+    ],
+  },
+  {
+    id: "smol-maiden",
+    title: "Smol Maiden",
+    role: "Independent project",
+    kinds: ["Discord"],
+    blurb: "A little Discord bot that gives members a room of their own.",
+    description: "Smol Maiden started as my way of learning Discord.js. In the open-source v14 release, members can claim a channel, choose who can see it, and restore its previous permissions when they unlock it. MongoDB remembers who owns the room even after a rename.",
+    stack: ["Discord.js v14", "Node.js", "MongoDB"],
+    repositories: [{ label: "View on GitHub", href: "https://github.com/Frsxk/smol-maiden-bot" }],
+    screenshot: { src: smolImage, alt: "Smol Maiden Discord application" },
+    bg: "bg-secondary-container",
+    art: [
+      { name: "flower", hover: "4-leaf-clover", fill: "bg-secondary", x: 10, y: 10, size: 50, rotate: 0 },
+      { name: "oval", hover: "bun", fill: "bg-primary", x: 54, y: 46, size: 32, rotate: -20 },
+    ],
+  },
+  {
     id: "nimenime-hub",
     title: "NimeNime Hub",
     role: "Timedoor Academy · Web Development",
     kinds: ["Web"],
-    blurb: "A blog for anime and manga updates.",
-    description: "I built NimeNime Hub from scratch with HTML, CSS, and JavaScript for my final project in Timedoor Academy’s Web Developer Program.",
+    blurb: "Anime and manga updates, one hand-built page at a time.",
+    description: "For my Timedoor Academy web development final, I turned my interest in anime and manga into a small publication. I built the category pages and individual stories by hand, giving readers a path from the front page to the series they wanted to read about.",
     stack: ["HTML", "CSS", "JavaScript"],
-    image: nimenimeImage,
-    imageAlt: "NimeNime Hub website",
-    github: "https://github.com/Frsxk/weeb-site",
+    screenshot: { src: nimenimeImage, alt: "NimeNime Hub website" },
+    repositories: [{ label: "View on GitHub", href: "https://github.com/Frsxk/weeb-site" }],
     live: "https://nimenime.netlify.app",
     bg: "bg-primary-container",
     art: [
@@ -138,12 +247,11 @@ export const projects: Project[] = [
     title: "Knight of The Night",
     role: "Timedoor Academy · Game Development",
     kinds: ["Games"],
-    blurb: "An adventure RPG you can play in the browser.",
-    description: "I made Knight of The Night with Phaser 3 as my final project in Timedoor Academy’s Game Development Program.",
+    blurb: "Take a knight into the dungeon and see how far you can get.",
+    description: "For my Timedoor Academy game development final, I built a dungeon adventure in Phaser. A tile map sets the stage, enemy movement gives the player something to react to, and a health bar makes each encounter count.",
     stack: ["Phaser 3", "Node.js"],
-    image: knightImage,
-    imageAlt: "Knight of The Night game",
-    github: "https://github.com/Frsxk/knight-of-the-night",
+    screenshot: { src: knightImage, alt: "Knight of The Night game" },
+    repositories: [{ label: "View on GitHub", href: "https://github.com/Frsxk/knight-of-the-night" }],
     live: "https://knight-of-the-night.netlify.app/",
     bg: "bg-tertiary-container",
     art: [
@@ -152,32 +260,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "smol-maiden",
-    title: "Smol Maiden",
-    role: "Independent project",
-    kinds: ["Discord"],
-    blurb: "A multipurpose Discord bot for organizing channels.",
-    description: "I taught myself Discord.js v13 while building Smol Maiden. The bot helps organize server channels. Its source code is private.",
-    stack: ["Discord.js", "Node.js"],
-    image: smolImage,
-    imageAlt: "Smol Maiden Discord application",
-    bg: "bg-secondary-container",
-    art: [
-      { name: "flower", hover: "4-leaf-clover", fill: "bg-secondary", x: 10, y: 10, size: 50, rotate: 0 },
-      { name: "oval", hover: "bun", fill: "bg-primary", x: 54, y: 46, size: 32, rotate: -20 },
-    ],
-  },
-  {
     id: "epic-selfbot",
     title: "Epic Selfbot",
     role: "Discord automation",
     kinds: ["Discord"],
-    blurb: "A configurable automation tool for Epic RPG.",
-    description: "I built Epic Selfbot with Discord.js to automate repetitive actions for players of the Epic RPG Discord bot.",
+    blurb: "A commissioned experiment in timing the routines of Epic RPG.",
+    description: "Epic RPG gives hunting, farming, and training different cooldowns. For this JavaScript commission, I made those intervals configurable so the timing of one activity could change independently of the others.",
     stack: ["Discord.js", "Node.js"],
-    image: epicImage,
-    imageAlt: "Epic Selfbot project",
-    github: "https://github.com/Frsxk/Epic-selfbot",
+    screenshot: { src: epicImage, alt: "Epic Selfbot project" },
+    repositories: [{ label: "View on GitHub", href: "https://github.com/Frsxk/Epic-selfbot" }],
     bg: "bg-surface-container-highest",
     art: [
       { name: "arrow", hover: "slanted", fill: "bg-primary", x: 12, y: 22, size: 40, rotate: 90 },
@@ -190,12 +281,11 @@ export const projects: Project[] = [
     title: "Personal Portfolio",
     role: "Personal website",
     kinds: ["Web"],
-    blurb: "The site you’re exploring now.",
-    description: "This is where I share my projects, experience, and the tools I work with. The current version uses React, TypeScript, and Material 3 Expressive components.",
+    blurb: "A portfolio you can recolor as you explore.",
+    description: "I built this site as a place to look inside my projects. Pick a color and the page builds a palette around it. Open a project and its card expands into the story, tools, and links. The screenshot shows an earlier design.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    image: portfolioImage,
-    imageAlt: "Earlier version of Faza’s portfolio",
-    github: "https://github.com/Frsxk/portofolio-faza",
+    screenshot: { src: portfolioImage, alt: "Earlier version of Faza’s portfolio" },
+    repositories: [{ label: "View on GitHub", href: "https://github.com/Frsxk/portofolio-faza" }],
     live: "https://faza-al-banna.netlify.app",
     bg: "bg-primary",
     art: [

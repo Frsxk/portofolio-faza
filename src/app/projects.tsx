@@ -77,6 +77,15 @@ function ProjectCard({
           style={{ borderRadius: 28 }}
         >
           <ProjectArt project={project} lively={lively} large={featured} />
+          <div className="pointer-events-none absolute inset-4 flex items-center justify-center sm:inset-6">
+            <img
+              src={project.screenshot.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="max-h-full max-w-full rounded-lg shadow-elevation-2"
+            />
+          </div>
         </motion.div>
         <div className="flex items-start justify-between gap-4 p-6">
           <div>
@@ -156,8 +165,8 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
         transition={SPRING}
       >
         <div className="overflow-y-auto overscroll-contain">
-          <motion.div layoutId={`art-${project.id}`} className="relative aspect-[16/9] w-full overflow-hidden md:aspect-[16/7]" style={{ borderRadius: 40 }}>
-            <img src={project.image} alt={project.imageAlt} className="size-full bg-surface-container object-contain" />
+          <motion.div layoutId={`art-${project.id}`} className="relative w-full overflow-hidden bg-surface-container" style={{ borderRadius: 40 }}>
+            <img src={project.screenshot.src} alt={project.screenshot.alt} className="mx-auto block h-auto max-h-[58svh] max-w-full object-contain" />
           </motion.div>
           <motion.div
             className="grid gap-10 p-6 sm:p-10 md:grid-cols-[1.4fr_1fr]"
@@ -178,7 +187,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
                 {project.role}
               </p>
               <p className="mt-6 max-w-[62ch] text-body-large text-on-surface">{project.description}</p>
-              {(project.live || project.github) && (
+              {(project.live || project.repositories?.length) ? (
                 <div className="mt-6 flex flex-wrap gap-3">
                   {project.live && (
                     <Button role="link" nativeButton={false} render={<a href={project.live} target="_blank" rel="noreferrer" />}>
@@ -186,13 +195,13 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
                       <Icon name="arrow-outward" data-icon="inline-end" />
                     </Button>
                   )}
-                  {project.github && (
-                    <Button variant="outlined" role="link" nativeButton={false} render={<a href={project.github} target="_blank" rel="noreferrer" />}>
-                      View on GitHub
+                  {project.repositories?.map(({ label, href }) => (
+                    <Button key={href} variant="outlined" role="link" nativeButton={false} render={<a href={href} target="_blank" rel="noreferrer" />}>
+                      {label}
                     </Button>
-                  )}
+                  ))}
                 </div>
-              )}
+              ) : null}
             </div>
             <div>
               <h4 className="text-title-medium text-on-surface">Built with</h4>
@@ -311,7 +320,7 @@ export function Projects() {
               <ProjectCard
                 key={p.id}
                 project={p}
-                featured={i === 0}
+                featured={i === 0 && shown.length > 1}
                 onOpen={(proj, el) => {
                   opener.current = el
                   setOpen(proj)

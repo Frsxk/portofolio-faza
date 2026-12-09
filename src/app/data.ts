@@ -6,6 +6,8 @@ import professionalPhoto from "../assets/portrait-professional.svg"
 /* Placeholder content. Swap these for your own. */
 
 export const person = {
+  contactForm: "https://formsubmit.co/2c7a81099a9584b7dfd2ef87615d7a2d",
+  contactReturn: "https://faza-al-banna.netlify.app/#contact",
   first: "Juno",
   last: "Hartley",
   role: "Design engineer",

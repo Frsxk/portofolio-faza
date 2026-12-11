@@ -54,35 +54,75 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    years: "Jul 2025 – Present",
-    title: "Google Cloud Arcade Fasilitator",
+    years: "Apr 2026 – Present",
+    title: "Software Engineer Staff",
+    company: "COMPFEST 18 · Fasilkom UI",
+    summary: "Building the main website for COMPFEST 18, Fasilkom UI’s annual IT event, alongside the software engineering team.",
+    highlights: [
+      "Built the competition landing page, from the hero and timeline to a bento grid of past COMPFEST memories with smooth scrolling.",
+      "Built the Main Event Playground challenge pages, where visitors scan booth QR codes to earn Arena Points and review their history.",
+      "Completed three internal classes for SE staff, one each on frontend, backend, and DevOps.",
+    ],
+    shape: "12-sided-cookie",
+  },
+  {
+    years: "Nov 2025",
+    title: "Web Development Open Class",
+    company: "RISTEK Fasilkom UI",
+    summary: "Spent a month learning how a web app fits together, from the interface to the server and the container it ships in.",
+    highlights: [
+      "Studied frontend and backend development, with Docker for DevOps.",
+      "Built Tugas Tracker, a full-stack assignment planner, as my final project.",
+    ],
+    shape: "puffy-diamond",
+  },
+  {
+    years: "Jul – Oct 2025",
+    title: "Google Cloud Arcade Participant",
     company: "Dicoding · Google Cloud",
-    summary: "Joined the Google Cloud Arcade scholarship through Dicoding.",
-    highlights: ["Explore cloud computing, machine learning, and AI through game-based learning."],
+    summary: "Joined the Arcade Facilitator Program to learn Google Cloud the playful way, one game-based lab at a time in a real cloud console.",
+    highlights: ["Worked through Arcade labs on cloud computing, machine learning, and AI."],
     shape: "sunny",
+  },
+  {
+    years: "Jul – Sep 2025",
+    title: "Programming Basics Mentor",
+    company: "DDP-0 (Dasar-Dasar Pemrograman 0)",
+    summary: "Helped freshmen make the jump to university-level programming.",
+    highlights: [
+      "Taught core Python concepts to students meeting computer science for the first time.",
+      "Led hands-on lab sessions where they put each new concept into code.",
+    ],
+    shape: "7-sided-cookie",
   },
   {
     years: "Jan – Jun 2025",
     title: "ElevAIte with Dicoding",
     company: "Dicoding · Microsoft",
-    summary: "Followed Dicoding’s learning plans on Microsoft Learn.",
-    highlights: ["Studied artificial intelligence and data engineering."],
+    summary: "Spent six months on Microsoft Learn, getting to know AI and the data work that comes before it.",
+    highlights: ["Followed Dicoding’s learning plans in artificial intelligence and data engineering."],
     shape: "8-leaf-clover",
   },
   {
     years: "Sep – Nov 2024",
     title: "Front-End Web Development Intern",
     company: "BEM Fasilkom UI",
-    summary: "Joined the PTI team in Sekolah BEM Fasilkom.",
-    highlights: ["Built a responsive, movie-themed website with React."],
+    summary: "My first time building software as part of a team, through the PTI track of Sekolah BEM Fasilkom.",
+    highlights: [
+      "Built a responsive, movie-themed website in React.",
+      "Worked with backend developers to connect the interface to their systems.",
+    ],
     shape: "soft-burst",
   },
   {
     years: "2024 – Present",
     title: "Information Systems Student",
     company: "University of Indonesia",
-    summary: "Pursuing a bachelor’s degree in Information Systems.",
-    highlights: ["Focus areas include software development, database management, and systems analysis."],
+    summary: "Studying how organizations run on software, and how to build the software they run on.",
+    highlights: [
+      "Coursework spans software development, database management, and systems analysis.",
+      "Outside class, I put it to work at COMPFEST and in RISTEK’s open class.",
+    ],
     shape: "flower",
   },
 ]
@@ -304,7 +344,7 @@ export const toolbox: { group: string; shape: ShapeName; items: string[] }[] = [
   {
     group: "Libraries and runtimes",
     shape: "6-sided-cookie",
-    items: ["React", "Next.js", "Node.js", "Elysia", "NestJS", "Discord.js", "Phaser 3"],
+    items: ["React", "React Router", "Next.js", "Tailwind CSS", "Node.js", "Bun", "Elysia", "NestJS", "Discord.js", "Phaser 3"],
   },
   {
     group: "Development tools",

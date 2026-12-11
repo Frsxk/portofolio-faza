@@ -6,6 +6,7 @@ import materialFormsImage from "../assets/projects/material-forms.webp"
 import aisImage from "../assets/projects/ais-ng.webp"
 import forCareImage from "../assets/projects/forcare.webp"
 import synCareImage from "../assets/projects/syncare.webp"
+import compfestImage from "../assets/projects/compfest.webp"
 import tugasImage from "../assets/projects/tugas-tracker.webp"
 import nimenimeImage from "../assets/projects/nimenime.webp"
 import knightImage from "../assets/projects/knight.webp"
@@ -177,6 +178,22 @@ export const projects: Project[] = [
       { name: "square", hover: "4-sided-cookie", fill: "bg-primary", x: 13, y: 14, size: 47, rotate: -8 },
       { name: "pill", hover: "arch", fill: "bg-secondary", x: 54, y: 47, size: 34, rotate: 20 },
       { name: "circle", hover: "sunny", fill: "bg-tertiary", x: 66, y: 12, size: 17, rotate: 0 },
+    ],
+  },
+  {
+    id: "compfest-18",
+    title: "COMPFEST 18 Main Website",
+    role: "Software Engineer Staff · COMPFEST 18",
+    kinds: ["Web"],
+    blurb: "Where thousands of participants find their competition, academy, or event.",
+    description: "COMPFEST is Fasilkom UI’s annual IT event, and its main website is where participants explore competitions, register their teams, and follow the main event. I built the competition landing page, carrying visitors from the hero through the timeline to a bento grid of memories from past editions. For the Main Event, I built the Playground challenge pages: visitors complete a booth challenge, scan the staff’s QR code, and watch their Arena Points add up. The source code is private to COMPFEST.",
+    screenshot: { src: compfestImage, alt: "COMPFEST 18 homepage carousel showing the Competition card and its Explore Competition button" },
+    stack: ["React Router", "React", "TypeScript", "Tailwind CSS", "TanStack Query"],
+    live: "https://compfest.id",
+    bg: "bg-tertiary-container",
+    art: [
+      { name: "12-sided-cookie", hover: "very-sunny", fill: "bg-tertiary", x: 10, y: 12, size: 52, rotate: 0 },
+      { name: "pill", hover: "arch", fill: "bg-primary", x: 54, y: 46, size: 34, rotate: -30 },
     ],
   },
   {

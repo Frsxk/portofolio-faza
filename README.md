@@ -13,6 +13,8 @@ Run `npm run build` to type-check and create the production site in `dist/`. Run
 
 ## Updating the portfolio
 
-Edit `src/app/data.ts` to update the profile, CV, photos, social links, experience, projects, toolbox, or color swatches. Each project can include a live site and a public repository. The contact form posts to the FormSubmit endpoint in the same file.
+Edit [the portfolio data](src/app/data.ts) to update the profile, experience timeline, projects, toolbox, or color swatches. The same file holds the CV, social links, and FormSubmit endpoint.
+
+To refresh a project screenshot, replace its WebP in [the project images folder](src/assets/projects/) and update the entry’s `screenshot.alt` to describe the new screen. The card and detail view share the image. Each project can link to a live site and any public repositories, with separate labels for the frontend and API when appropriate.
 
 Page metadata is in `index.html`. The Material 3 Expressive components and their license and attribution are in `src/m3e/`.
